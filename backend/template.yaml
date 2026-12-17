@@ -59,6 +59,9 @@ Resources:
     Properties:
       CodeUri: api
       Handler: com.amazonaws.serverless.proxy.spring.SpringDelegatingLambdaContainerHandler
+      SnapStart:
+        ApplyOn: PublishedVersions
+      AutoPublishAlias: live
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref NeedsTable
