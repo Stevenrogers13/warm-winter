@@ -103,7 +103,6 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .hub:disabled { opacity:.7; cursor:wait; }
 #result h3 { margin:0 0 10px; }
 
-/* ---------- filters, gifts, share ---------- */
 .chips { display:flex; gap:8px; flex-wrap:wrap; }
 .chipbtn { font:inherit; font-size:.88rem; font-weight:600; border:1px solid var(--line); background:#fff; padding:7px 14px; border-radius:999px; cursor:pointer; }
 .chipbtn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
@@ -122,6 +121,14 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .featured-box { margin-bottom:18px; padding:16px; background:#fff6d6; border:2px dashed var(--gold); border-radius:18px; }
 .featured-box h3 { margin:0 0 10px; }
 .linkbtn { font:inherit; background:none; border:none; color:var(--red); cursor:pointer; text-decoration:underline; padding:0; }
+.card.offer { border-top-color:var(--green); }
+.badge { display:inline-block; font-size:.72rem; font-weight:600; background:#e3f3ea; color:var(--green); padding:2px 10px; border-radius:999px; margin-left:6px; }
+.claimed-box { margin-bottom:18px; padding:16px; background:#e9f6ef; border:2px solid var(--green); border-radius:18px; }
+.claimed-box h3 { margin:0 0 8px; }
+.claimed-box .big-contact { font-size:1.2rem; font-weight:600; margin:8px 0; word-break:break-all; }
+.nearby { font-size:.85rem; color:var(--green); margin:-2px 0 0; }
+.check { display:flex; gap:8px; align-items:flex-start; font-size:.9rem; }
+.check input { width:auto; margin-top:4px; }
 footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-size:.88rem; }
 #toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:13px 22px; border-radius:12px; display:none; max-width:92%; z-index:20; box-shadow:0 8px 30px rgba(0,0,0,.3); }
 
@@ -148,6 +155,7 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
       <div class="stat"><b id="stat-items">–</b><span>items still needed</span></div>
       <div class="stat"><b id="stat-boxes">–</b><span>bakery boxes today</span></div>
       <div class="stat"><b id="stat-wishes">–</b><span>wishes waiting</span></div>
+      <div class="stat"><b id="stat-offers">–</b><span>free offers</span></div>
     </div>
   </div>
 </header>
@@ -161,6 +169,7 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
 <nav id="tabs">
   <button data-tab="needs">&#129507; Needs</button>
   <button data-tab="bakery">&#129360; Bakery</button>
+  <button data-tab="offers">&#129309; Offers</button>
   <button data-tab="wishes">&#127873; Santa's Wishlist</button>
   <button data-tab="wheel">&#127905; Surprise me</button>
 </nav>
@@ -260,6 +269,68 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
     </div>
   </section>
 
+  <section id="tab-offers" hidden>
+    <div class="layout">
+      <div>
+        <h2 class="section-title">Offers from donors</h2>
+        <p class="section-sub">Anyone can offer items, no NGO request needed. The first NGO to claim gets the offer and the donor's contact.</p>
+        <div class="note">Contact details are private. They are shown only to the NGO that claims the offer. Food must be sealed, packaged and within its expiry date.</div>
+        <div id="offer-claimed"></div>
+        <div class="toolbar">
+          <div class="chips" id="offer-chips">
+            <button class="chipbtn active" data-ocat="ALL">All</button>
+            <button class="chipbtn" data-ocat="FOOD">Food</button>
+            <button class="chipbtn" data-ocat="TOYS">Toys</button>
+            <button class="chipbtn" data-ocat="CLOTHES">Clothes</button>
+            <button class="chipbtn" data-ocat="BLANKETS">Blankets</button>
+            <button class="chipbtn" data-ocat="OTHER">Other</button>
+          </div>
+          <select id="offer-area-filter"><option value="">All areas</option></select>
+        </div>
+        <div id="offers-list" class="grid"></div>
+      </div>
+      <aside class="panel">
+        <h3>&#129309; I want to donate</h3>
+        <p class="hint">Offer what you have. Nearby NGOs can claim it.</p>
+        <form class="inline" data-action="new-offer">
+          <input name="donorName" placeholder="Your name or business" required>
+          <select name="donorType">
+            <option value="INDIVIDUAL">Individual</option>
+            <option value="BAKERY">Bakery</option>
+            <option value="BUSINESS">Business</option>
+            <option value="NGO">NGO with surplus</option>
+          </select>
+          <input name="item" placeholder="What are you offering? (e.g. Packed biscuits)" required>
+          <div class="row2">
+            <select name="category">
+              <option value="FOOD">Food</option>
+              <option value="TOYS">Toys</option>
+              <option value="CLOTHES">Clothes</option>
+              <option value="BLANKETS">Blankets</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <input name="quantity" type="number" min="1" placeholder="How many?" required>
+          </div>
+          <div data-food class="inline" style="display:grid;gap:8px">
+            <label class="muted">Expiry date (required for food)</label>
+            <input name="expiryDate" type="date">
+            <label class="check"><input type="checkbox" name="sealed"><span>This food is sealed, packaged and within its expiry date.</span></label>
+          </div>
+          <select name="itemCondition" data-nonfood hidden>
+            <option value="NEW">New</option>
+            <option value="GENTLY_USED">Gently used</option>
+          </select>
+          <input name="area" placeholder="Your area (e.g. Howrah)" required>
+          <div class="nearby" data-nearby></div>
+          <textarea name="description" rows="2" placeholder="Details (optional)"></textarea>
+          <input name="contact" placeholder="Phone or email (optional)">
+          <p class="muted" style="margin:0">Your contact is hidden from everyone except the NGO that claims this offer. Without one, the NGO cannot reach you.</p>
+          <button class="primary">Offer these items</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
   <section id="tab-wishes" hidden>
     <div class="layout">
       <div>
@@ -307,7 +378,7 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
   </section>
 </main>
 
-<footer>No money is handled here. Donors pledge items and the NGO arranges pickup or delivery.<br>Built for AWS Winter Hacks 2026.</footer>
+<footer>No money is handled here. Donors pledge or offer items and the NGO arranges pickup or delivery.<br>Built for AWS Winter Hacks 2026.</footer>
 <div id="toast"></div>
 
 <script>
@@ -315,7 +386,12 @@ const API = "https://oduan0qb32.execute-api.ap-southeast-2.amazonaws.com/Prod";
 const $ = (s) => document.querySelector(s);
 const ICONS = { BLANKET: "\u{1F6CF}\uFE0F", CLOTHING: "\u{1F9E3}", FOOD: "\u{1F372}", GIFT: "\u{1F381}", WISH: "\u{1F381}", OTHER: "\u{1F4E6}" };
 const COLORS = ["#b3261e", "#e67e22", "#2f6f4e", "#c0392b", "#1f6f8b", "#8e44ad", "#d35400"];
-const state = { needs: [], listings: [] };
+const OFFER_ICONS = { FOOD: "\u{1F96B}", TOYS: "\u{1F9F8}", CLOTHES: "\u{1F9E5}", BLANKETS: "\u{1F6CF}\uFE0F", OTHER: "\u{1F4E6}" };
+const DONOR_LABELS = { INDIVIDUAL: "Individual", BAKERY: "Bakery", BUSINESS: "Business", NGO: "NGO surplus" };
+const CONDITION_LABELS = { NEW: "New", GENTLY_USED: "Gently used", SEALED_PACKED: "Sealed and packed" };
+const state = { needs: [], listings: [], offers: [] };
+const offerFilters = { category: "ALL", area: "" };
+let lastClaim = null;
 const filters = { category: "ALL", area: "" };
 let current = "needs";
 let featuredWish = null;
@@ -333,7 +409,7 @@ function toast(msg) {
   toast.timer = setTimeout(() => { t.style.display = "none"; }, 4500);
 }
 
-async function call(path, method, body) {
+async function call(path, method, body, badMessage) {
   const options = { method: method || "GET" };
   if (body) {
     options.headers = { "Content-Type": "application/json" };
@@ -343,7 +419,7 @@ async function call(path, method, body) {
   if (res.status === 409) throw new Error("Too late! Someone else took it first, or not enough is left.");
   if (res.status === 404) throw new Error("That item no longer exists.");
   if (res.status >= 500) throw new Error("The server is waking up. Please try again in a few seconds.");
-  if (!res.ok) throw new Error("Please check your details (individuals can pledge up to 20 items).");
+  if (!res.ok) throw new Error(badMessage || "Please check your details and try again.");
   return res.json();
 }
 
@@ -455,6 +531,42 @@ function listingCard(l) {
   </div>`;
 }
 
+function expiryInfo(dateStr) {
+  const days = Math.floor((new Date(dateStr + "T23:59:59") - Date.now()) / 86400000);
+  const label = new Date(dateStr + "T00:00:00").toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+  if (days < 0) return { text: `Expired ${label}`, urgent: true };
+  if (days === 0) return { text: `Use by today (${label})`, urgent: true };
+  return { text: `Use by ${label} \u00B7 ${days}d left`, urgent: days <= 7 };
+}
+
+function byExpiry(a, b) {
+  if (a.expiryDate && b.expiryDate) return a.expiryDate.localeCompare(b.expiryDate);
+  if (a.expiryDate) return -1;
+  if (b.expiryDate) return 1;
+  return 0;
+}
+
+function offerCard(o) {
+  const exp = o.expiryDate ? expiryInfo(o.expiryDate) : null;
+  const cond = CONDITION_LABELS[o.itemCondition];
+  const type = DONOR_LABELS[o.donorType] || o.donorType;
+  return `<div class="card offer">
+    <div class="card-head">
+      <div class="icon">${OFFER_ICONS[o.category] || OFFER_ICONS.OTHER}</div>
+      <div><h3>${esc(o.item)} &times; ${o.quantity}</h3>
+        <div class="muted">${esc(o.donorName)} &middot; ${esc(o.area)}${o.donorType === "NGO" ? '<span class="badge">NGO surplus</span>' : ""}</div></div>
+    </div>
+    <p><span class="chip">${esc(type)}</span>${cond ? `<span class="chip">${esc(cond)}</span>` : ""}</p>
+    ${o.description ? `<p>${esc(o.description)}</p>` : ""}
+    ${exp ? `<div><span class="chip ${exp.urgent ? "urgent" : ""}">&#128197; ${esc(exp.text)}</span></div>` : ""}
+    <form class="inline" data-action="claim-offer" data-id="${esc(o.id)}">
+      <input name="ngoName" placeholder="Your NGO name" required>
+      <button class="primary">Claim for our NGO</button>
+    </form>
+    ${shareButton(`${o.item} x ${o.quantity} offered free in ${o.area} by ${o.donorName}. NGOs can claim it on Warm Winter.`)}
+  </div>`;
+}
+
 function emptyState(icon, text) {
   return `<div class="empty"><div class="big">${icon}</div><p>${esc(text)}</p></div>`;
 }
@@ -470,6 +582,7 @@ function renderStats() {
   $("#stat-items").textContent = open.reduce((sum, n) => sum + n.qtyRemaining, 0);
   $("#stat-boxes").textContent = state.listings.length;
   $("#stat-wishes").textContent = wishes.length;
+  $("#stat-offers").textContent = state.offers.length;
 }
 
 function populateAreas() {
@@ -516,6 +629,51 @@ function renderListings() {
     : emptyState("\u{1F956}", "No bakery boxes available right now.");
 }
 
+function populateOfferAreas() {
+  const select = $("#offer-area-filter");
+  const keep = offerFilters.area;
+  const areas = [...new Set(state.offers.map((o) => o.area))].sort();
+  select.innerHTML = '<option value="">All areas</option>' +
+    areas.map((a) => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+  select.value = areas.includes(keep) ? keep : "";
+  offerFilters.area = select.value;
+}
+
+function renderOffers() {
+  const items = state.offers
+    .filter((o) => offerFilters.category === "ALL" || o.category === offerFilters.category)
+    .filter((o) => !offerFilters.area || o.area === offerFilters.area)
+    .sort(byExpiry);
+  $("#offers-list").innerHTML = items.length
+    ? items.map(offerCard).join("")
+    : emptyState("\u{1F91D}", "No offers match right now. Have something to give? Use the form.");
+  const box = $("#offer-claimed");
+  if (lastClaim) {
+    box.innerHTML = `<div class="claimed-box"><h3>\u2705 Claimed: ${esc(lastClaim.item)} \u00D7 ${lastClaim.quantity}</h3>
+      <div>Donor: <b>${esc(lastClaim.donorName)}</b> &middot; ${esc(lastClaim.area)}</div>
+      ${lastClaim.contact
+        ? `<div class="big-contact">${esc(lastClaim.contact)}</div><div class="muted">Please contact the donor to arrange pickup.</div>`
+        : '<div class="muted">The donor did not share a contact. The offer is reserved for you.</div>'}
+      <p class="muted" style="margin-bottom:0"><button class="linkbtn" id="clear-claim">Dismiss</button></p></div>`;
+  } else {
+    box.innerHTML = "";
+  }
+}
+
+function syncOfferForm(form) {
+  const food = form.elements.category.value === "FOOD";
+  form.querySelector("[data-food]").hidden = !food;
+  form.querySelector("[data-nonfood]").hidden = food;
+}
+
+function updateNearby(form) {
+  const area = form.elements.area.value.trim().toLowerCase();
+  const out = form.querySelector("[data-nearby]");
+  if (!area) { out.textContent = ""; return; }
+  const names = [...new Set(state.needs.filter((n) => n.area.toLowerCase() === area).map((n) => n.ngoName))];
+  out.textContent = names.length ? `NGOs active near you: ${names.slice(0, 4).join(", ")}` : "";
+}
+
 /* ---------- wheel ---------- */
 let slices = [];
 let allItems = [];
@@ -538,6 +696,7 @@ function buildWheel() {
   allItems = [
     ...state.needs.map((n) => ({ kind: "need", data: n, label: needLabel(n) })),
     ...state.listings.map((l) => ({ kind: "listing", data: l, label: `\u{1F950} ${short(l.item)}` })),
+    ...state.offers.map((o) => ({ kind: "offer", data: o, label: `${OFFER_ICONS[o.category] || OFFER_ICONS.OTHER} ${short(o.item)}` })),
   ];
   const pool = [...allItems].sort(() => Math.random() - 0.5).slice(0, 7);
   slices = pool.concat([{ surprise: true, label: "\u{1F3B2} Surprise me" }]);
@@ -601,7 +760,9 @@ function reveal(slice) {
   const item = slice.surprise ? allItems[Math.floor(Math.random() * allItems.length)] : slice;
   const card = item.kind === "listing"
     ? listingCard(item.data)
-    : needCard(item.data, item.data.category === "WISH");
+    : item.kind === "offer"
+      ? offerCard(item.data)
+      : needCard(item.data, item.data.category === "WISH");
   $("#result").innerHTML = `<h3>The wheel picked&hellip;</h3>${card}`;
 }
 
@@ -612,20 +773,24 @@ function renderAll() {
   renderNeeds();
   renderWishes();
   renderListings();
+  populateOfferAreas();
+  renderOffers();
   buildWheel();
 }
 
 async function refreshAll() {
   try {
-    const [needs, listings] = await Promise.all([call("/needs"), call("/listings")]);
+    const [needs, listings, offers] = await Promise.all([call("/needs"), call("/listings"), call("/offers")]);
     state.needs = needs;
     state.listings = listings;
+    state.offers = offers;
     renderAll();
   } catch (e) {
     const msg = `<div class="loading">${esc(e.message)}</div>`;
     $("#needs-list").innerHTML = msg;
     $("#wishes-list").innerHTML = msg;
     $("#listings").innerHTML = msg;
+    $("#offers-list").innerHTML = msg;
     toast(e.message);
   }
 }
@@ -646,6 +811,17 @@ document.querySelectorAll("[data-go]").forEach((b) => {
   });
 });
 $("#allergen-filter").addEventListener("change", renderListings);
+$("#offer-chips").addEventListener("click", (ev) => {
+  const cat = ev.target.dataset.ocat;
+  if (!cat) return;
+  offerFilters.category = cat;
+  document.querySelectorAll("#offer-chips .chipbtn").forEach((b) => b.classList.toggle("active", b.dataset.ocat === cat));
+  renderOffers();
+});
+$("#offer-area-filter").addEventListener("change", (ev) => {
+  offerFilters.area = ev.target.value;
+  renderOffers();
+});
 $("#spin").addEventListener("click", spin);
 
 $("#chips").addEventListener("click", (ev) => {
@@ -672,6 +848,10 @@ $("#pick-child").addEventListener("click", () => {
 });
 
 document.addEventListener("click", (ev) => {
+  if (ev.target.id === "clear-claim") {
+    lastClaim = null;
+    renderOffers();
+  }
   if (ev.target.id === "clear-pick") {
     featuredWish = null;
     renderWishes();
@@ -681,7 +861,16 @@ document.addEventListener("click", (ev) => {
   }
 });
 
+document.addEventListener("input", (ev) => {
+  if (ev.target.name === "area" && ev.target.form && ev.target.form.dataset.action === "new-offer") {
+    updateNearby(ev.target.form);
+  }
+});
+
 document.addEventListener("change", (ev) => {
+  if (ev.target.name === "category" && ev.target.form && ev.target.form.dataset.action === "new-offer") {
+    syncOfferForm(ev.target.form);
+  }
   if (ev.target.name === "category" && ev.target.form) {
     const block = ev.target.form.querySelector("[data-clothing]");
     if (block) block.hidden = ev.target.value !== "CLOTHING";
@@ -703,12 +892,33 @@ document.addEventListener("submit", async (ev) => {
       const need = await call(`/needs/${form.dataset.id}/pledges`, "POST", {
         donorName: d.donorName, donorType: d.donorType, quantity: Number(d.quantity),
         mode: d.mode, gift: gift || null,
-      });
+      }, "Please check your details (individuals can pledge up to 20 items).");
       toast(need.status === "FULFILLED" ? "\u{1F389} Fully covered! Thank you!" : "Thank you! Your pledge is recorded.");
       featuredWish = null;
     } else if (action === "claim") {
       await call(`/listings/${form.dataset.id}/claim`, "POST", { ngoName: d.ngoName });
       toast("Claimed! Please collect before the deadline.");
+    } else if (action === "claim-offer") {
+      lastClaim = await call(`/offers/${form.dataset.id}/claim`, "POST", { ngoName: d.ngoName });
+      toast("Claimed! The donor's contact is shown at the top of the Offers tab.");
+      show("offers");
+      $("#tabs").scrollIntoView({ behavior: "smooth" });
+    } else if (action === "new-offer") {
+      const food = d.category === "FOOD";
+      if (food && !form.elements.sealed.checked) throw new Error("Only sealed, packaged food can be offered. Please tick the box.");
+      if (food && !d.expiryDate) throw new Error("Please add the food's expiry date.");
+      await call("/offers", "POST", {
+        donorName: d.donorName, donorType: d.donorType, item: d.item, category: d.category,
+        quantity: Number(d.quantity), area: d.area,
+        itemCondition: food ? "SEALED_PACKED" : d.itemCondition,
+        expiryDate: food ? d.expiryDate : null,
+        description: d.description || null, contact: d.contact || null,
+        sealedConfirmed: food ? true : null,
+      }, "Please check your details. Food needs a future expiry date and the sealed-and-packaged tick.");
+      toast("Thank you! Your offer is live. NGOs nearby can claim it.");
+      form.reset();
+      syncOfferForm(form);
+      updateNearby(form);
     } else if (action === "new-need") {
       let description = (d.description || "").trim();
       if (d.category === "CLOTHING") {
@@ -750,10 +960,12 @@ document.addEventListener("submit", async (ev) => {
   }
 });
 
+document.querySelectorAll("[data-action=new-offer] [name=expiryDate]").forEach((i) => { i.min = new Date().toISOString().slice(0, 10); });
 show("needs");
 $("#needs-list").innerHTML = loadingState();
 $("#wishes-list").innerHTML = loadingState();
 $("#listings").innerHTML = loadingState();
+$("#offers-list").innerHTML = loadingState();
 refreshAll();
 </script>
 </body>
