@@ -4,6 +4,8 @@ import com.warmwinter.api.Models.Need;
 import com.warmwinter.api.Models.NeedRequest;
 import com.warmwinter.api.Models.PledgeRequest;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -27,7 +29,8 @@ import software.amazon.awssdk.services.dynamodb.model.Update;
 @Service
 public class NeedService {
 
-    private static final Set<String> CATEGORIES = Set.of("BLANKET", "GIFT", "WISH", "FOOD", "OTHER");
+    private static final Set<String> CATEGORIES =
+            Set.of("BLANKET", "CLOTHING", "GIFT", "WISH", "FOOD", "OTHER");
     private static final Set<String> MODES = Set.of("PICKUP", "DELIVERY");
     private static final Set<String> DONOR_TYPES = Set.of("INDIVIDUAL", "BUSINESS");
     private static final int INDIVIDUAL_MAX_PER_PLEDGE = 20;
@@ -52,6 +55,25 @@ public class NeedService {
             throw bad("quantity must be between 1 and 10000");
         }
 
+        String neededBy = null;
+        if (r.neededBy() != null && !r.neededBy().isBlank()) {
+            try {
+                neededBy = LocalDate.parse(r.neededBy().trim()).toString();
+            } catch (DateTimeParseException e) {
+                throw bad("neededBy must be a date like 2026-12-25");
+            }
+        }
+        String interests = clean(r.interests(), 80);
+        String topGift = clean(r.topGift(), 40);
+        List<AttributeValue> suggestions = r.suggestions() == null
+                ? List.of()
+                : r.suggestions().stream()
+                        .map(x -> clean(x, 40))
+                        .filter(x -> x != null)
+                        .limit(4)
+                        .map(AttributeValue::fromS)
+                        .toList();
+
         Map<String, AttributeValue> item = new HashMap<>();
         item.put("id", s(UUID.randomUUID().toString()));
         item.put("ngoName", s(ngoName));
@@ -62,6 +84,16 @@ public class NeedService {
         item.put("qtyNeeded", n(r.quantity()));
         item.put("qtyRemaining", n(r.quantity()));
         item.put("createdAt", s(Instant.now().toString()));
+        item.put("suggestions", AttributeValue.fromL(suggestions));
+        if (neededBy != null) {
+            item.put("neededBy", s(neededBy));
+        }
+        if (interests != null) {
+            item.put("interests", s(interests));
+        }
+        if (topGift != null) {
+            item.put("topGift", s(topGift));
+        }
 
         db.putItem(PutItemRequest.builder().tableName(needsTable).item(item).build());
         return toNeed(item);
@@ -108,6 +140,7 @@ public class NeedService {
         if (donorType.equals("INDIVIDUAL") && quantity > INDIVIDUAL_MAX_PER_PLEDGE) {
             throw bad("individuals can pledge at most " + INDIVIDUAL_MAX_PER_PLEDGE + " items at once");
         }
+        String gift = clean(r.gift(), 60);
 
         Update decrement = Update.builder()
                 .tableName(needsTable)
@@ -125,6 +158,9 @@ public class NeedService {
         pledge.put("mode", s(mode));
         pledge.put("quantity", n(quantity));
         pledge.put("createdAt", s(Instant.now().toString()));
+        if (gift != null) {
+            pledge.put("gift", s(gift));
+        }
 
         try {
             db.transactWriteItems(TransactWriteItemsRequest.builder()
@@ -144,6 +180,9 @@ public class NeedService {
 
     private static Need toNeed(Map<String, AttributeValue> i) {
         int remaining = Integer.parseInt(i.get("qtyRemaining").n());
+        List<String> suggestions = i.containsKey("suggestions")
+                ? i.get("suggestions").l().stream().map(AttributeValue::s).toList()
+                : List.of();
         return new Need(
                 i.get("id").s(),
                 i.get("ngoName").s(),
@@ -154,7 +193,19 @@ public class NeedService {
                 Integer.parseInt(i.get("qtyNeeded").n()),
                 remaining,
                 remaining == 0 ? "FULFILLED" : "OPEN",
-                i.get("createdAt").s());
+                i.get("createdAt").s(),
+                i.containsKey("neededBy") ? i.get("neededBy").s() : null,
+                i.containsKey("interests") ? i.get("interests").s() : null,
+                suggestions,
+                i.containsKey("topGift") ? i.get("topGift").s() : null);
+    }
+
+    private static String clean(String value, int max) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        String trimmed = value.trim();
+        return trimmed.length() > max ? trimmed.substring(0, max) : trimmed;
     }
 
     private static String required(String value, String field) {
