@@ -16,6 +16,13 @@ Globals:
         PLEDGES_TABLE: !Ref PledgesTable
         LISTINGS_TABLE: !Ref ListingsTable
 
+  Api:
+    MethodSettings:
+      - ResourcePath: "/*"
+        HttpMethod: "*"
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 10
+
 Resources:
   NeedsTable:
     Type: AWS::DynamoDB::Table
