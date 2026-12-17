@@ -15,6 +15,7 @@ Globals:
         NEEDS_TABLE: !Ref NeedsTable
         PLEDGES_TABLE: !Ref PledgesTable
         LISTINGS_TABLE: !Ref ListingsTable
+        OFFERS_TABLE: !Ref OffersTable
 
   Api:
     MethodSettings:
@@ -61,6 +62,18 @@ Resources:
         - AttributeName: id
           KeyType: HASH
 
+  OffersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+
   ApiFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -76,6 +89,8 @@ Resources:
             TableName: !Ref PledgesTable
         - DynamoDBCrudPolicy:
             TableName: !Ref ListingsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref OffersTable
       Events:
         Proxy:
           Type: Api
