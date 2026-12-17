@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warm Winter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#b3261e; --red-dark:#7f1d1d; --orange:#e67e22; --gold:#f4c542;
+  --cream:#fff8f0; --ink:#2b2118; --muted:#7a6a5c; --line:#ecdfd2;
+  --green:#2f6f4e; --card:#ffffff; --shadow:0 6px 24px rgba(90,40,20,.08);
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:Inter, system-ui, "Segoe UI", sans-serif; background:var(--cream); color:var(--ink); line-height:1.5; }
+h1, h2, h3 { font-family:Fraunces, Georgia, serif; line-height:1.15; }
+
+/* ---------- hero ---------- */
+.hero { position:relative; overflow:hidden; color:#fff; padding:56px 20px 90px;
+  background:linear-gradient(135deg,#7f1d1d 0%,#b3261e 50%,#e67e22 120%); }
+.hero::before { content:""; position:absolute; inset:0; opacity:.35;
+  background-image:
+    radial-gradient(3px 3px at 10% 20%,#fff,transparent),
+    radial-gradient(2px 2px at 30% 70%,#fff,transparent),
+    radial-gradient(3px 3px at 55% 30%,#fff,transparent),
+    radial-gradient(2px 2px at 75% 80%,#fff,transparent),
+    radial-gradient(3px 3px at 90% 25%,#fff,transparent),
+    radial-gradient(2px 2px at 45% 90%,#fff,transparent);
+  background-size:420px 420px; animation:snow 18s linear infinite; }
+@keyframes snow { to { background-position:0 420px; } }
+.hero-inner { position:relative; max-width:960px; margin:0 auto; text-align:center; }
+.eyebrow { display:inline-block; background:rgba(255,255,255,.16); padding:6px 14px; border-radius:999px; font-size:.85rem; margin:0 0 16px; }
+.hero h1 { font-size:clamp(2rem,5vw,3.4rem); margin:0 0 14px; }
+.hero p.lead { max-width:640px; margin:0 auto 24px; font-size:1.1rem; opacity:.95; }
+.cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn { font:inherit; font-weight:600; padding:12px 22px; border-radius:999px; border:2px solid #fff; cursor:pointer; background:transparent; color:#fff; }
+.btn.solid { background:#fff; color:var(--red-dark); }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; max-width:760px; margin:34px auto 0; }
+.stat { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); border-radius:16px; padding:14px 10px; backdrop-filter:blur(4px); }
+.stat b { display:block; font-family:Fraunces, Georgia, serif; font-size:2rem; }
+.stat span { font-size:.85rem; opacity:.9; }
+
+/* ---------- how it works ---------- */
+.how { max-width:960px; margin:-50px auto 0; padding:0 16px; position:relative; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+.how div { background:var(--card); border-radius:16px; padding:18px; box-shadow:var(--shadow); border:1px solid var(--line); }
+.how .n { font-size:1.6rem; }
+.how h3 { margin:6px 0 4px; font-size:1.1rem; }
+.how p { margin:0; color:var(--muted); font-size:.92rem; }
+
+/* ---------- nav ---------- */
+nav { display:flex; gap:8px; justify-content:center; padding:22px 12px 14px; flex-wrap:wrap; position:sticky; top:0; background:linear-gradient(var(--cream) 75%,transparent); z-index:5; }
+nav button { font:inherit; font-weight:600; border:1px solid var(--line); background:#fff; padding:10px 18px; border-radius:999px; cursor:pointer; box-shadow:0 2px 8px rgba(90,40,20,.05); }
+nav button.active { background:var(--red); color:#fff; border-color:var(--red); }
+
+/* ---------- layout ---------- */
+main { max-width:1100px; margin:0 auto; padding:8px 16px 40px; }
+.layout { display:grid; grid-template-columns:1fr 340px; gap:22px; align-items:start; }
+.section-title { margin:0 0 4px; font-size:1.6rem; }
+.section-sub { margin:0 0 16px; color:var(--muted); }
+.grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); }
+.panel { position:sticky; top:84px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:var(--shadow); }
+.panel h3 { margin:0 0 4px; }
+.panel p.hint { margin:0 0 12px; color:var(--muted); font-size:.9rem; }
+
+/* ---------- cards ---------- */
+.card { background:var(--card); border:1px solid var(--line); border-top:5px solid var(--red); border-radius:16px; padding:16px; box-shadow:var(--shadow); }
+.card.food { border-top-color:var(--orange); }
+.card.wish { border-top-color:var(--gold); }
+.card.bakery { border-top-color:var(--orange); }
+.card-head { display:flex; align-items:center; gap:10px; }
+.icon { font-size:1.7rem; background:#fff1e6; width:46px; height:46px; border-radius:12px; display:grid; place-items:center; flex:none; }
+.card h3 { margin:0; font-size:1.15rem; }
+.muted { color:var(--muted); font-size:.88rem; }
+.card p { margin:10px 0; }
+.tag { display:inline-block; font-size:.72rem; font-weight:600; background:#fde8e6; color:var(--red); padding:2px 10px; border-radius:999px; }
+.chip { display:inline-block; font-size:.75rem; background:#fff1d6; color:#8a5a00; padding:2px 10px; border-radius:999px; margin:2px 4px 2px 0; }
+.chip.urgent { background:#fde8e6; color:var(--red); font-weight:600; }
+.bar { height:10px; background:#f1e6da; border-radius:999px; overflow:hidden; margin:10px 0 4px; }
+.bar div { height:100%; background:linear-gradient(90deg,#2f6f4e,#4caf7d); border-radius:999px; }
+form.inline { display:grid; gap:8px; margin-top:12px; }
+.row2 { display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); }
+input, select, textarea { font:inherit; font-size:.95rem; padding:10px; border:1px solid var(--line); border-radius:10px; width:100%; background:#fffdfb; }
+input:focus, select:focus, textarea:focus { outline:2px solid #f2b8b3; border-color:var(--red); }
+button.primary { font:inherit; font-weight:600; padding:11px; background:var(--red); color:#fff; border:none; border-radius:10px; cursor:pointer; width:100%; }
+button.primary:hover { background:var(--red-dark); }
+button.primary:disabled { opacity:.6; cursor:wait; }
+.note { background:#fff1d6; border-radius:12px; padding:10px 14px; font-size:.9rem; margin-bottom:16px; }
+.toolbar { display:flex; gap:10px; align-items:center; margin-bottom:14px; flex-wrap:wrap; }
+.toolbar select { width:auto; }
+.empty { text-align:center; padding:40px 16px; background:#fff; border:2px dashed var(--line); border-radius:16px; color:var(--muted); grid-column:1/-1; }
+.empty .big { font-size:2.4rem; }
+.loading { grid-column:1/-1; text-align:center; padding:36px 10px; color:var(--muted); }
+
+/* ---------- wheel ---------- */
+.wheel-layout { display:grid; grid-template-columns:380px 1fr; gap:30px; align-items:center; max-width:900px; margin:0 auto; }
+.wheel-wrap { position:relative; width:360px; max-width:100%; margin:0 auto; }
+#wheel { width:100%; height:auto; border-radius:50%; box-shadow:0 10px 40px rgba(90,40,20,.25); transition:transform 4.5s cubic-bezier(.12,.7,.1,1); }
+.pointer { position:absolute; top:-10px; left:50%; transform:translateX(-50%); width:0; height:0; border-left:14px solid transparent; border-right:14px solid transparent; border-top:28px solid var(--ink); z-index:2; }
+.hub { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:76px; height:76px; border-radius:50%; border:5px solid #fff; background:var(--ink); color:#fff; font:inherit; font-weight:700; cursor:pointer; z-index:2; }
+.hub:disabled { opacity:.7; cursor:wait; }
+#result h3 { margin:0 0 10px; }
+
+footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-size:.88rem; }
+#toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:13px 22px; border-radius:12px; display:none; max-width:92%; z-index:20; box-shadow:0 8px 30px rgba(0,0,0,.3); }
+
+@media (max-width:860px) {
+  .layout, .wheel-layout { grid-template-columns:1fr; }
+  .panel { position:static; order:-1; }
+  .hero { padding-bottom:80px; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow">&#10052; Community winter drive</span>
+    <h1>Keep every neighbour warm this winter</h1>
+    <p class="lead">NGOs post what they need. Donors and bakeries step in. Every pledge and every claim is counted exactly once, so nothing gets double-booked.</p>
+    <div class="cta">
+      <button class="btn solid" data-go="needs">Browse needs</button>
+      <button class="btn" data-go="wheel">&#127905; Spin the wheel</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="stat-needs">–</b><span>open needs</span></div>
+      <div class="stat"><b id="stat-items">–</b><span>items still needed</span></div>
+      <div class="stat"><b id="stat-boxes">–</b><span>bakery boxes today</span></div>
+      <div class="stat"><b id="stat-wishes">–</b><span>wishes waiting</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="how">
+  <div><span class="n">&#128221;</span><h3>1. NGOs post a need</h3><p>Blankets, food or a child's wish, with a clear count.</p></div>
+  <div><span class="n">&#129309;</span><h3>2. Donors pledge</h3><p>Every pledge lowers the count instantly, and it can never go below zero.</p></div>
+  <div><span class="n">&#127881;</span><h3>3. Need fulfilled</h3><p>At zero, the need leaves the list. Bakery boxes go to the first NGO to claim.</p></div>
+</div>
+
+<nav id="tabs">
+  <button data-tab="needs">&#129507; Needs</button>
+  <button data-tab="bakery">&#129360; Bakery</button>
+  <button data-tab="wishes">&#127873; Santa's Wishlist</button>
+  <button data-tab="wheel">&#127905; Surprise me</button>
+</nav>
+
+<main>
+  <section id="tab-needs">
+    <div class="layout">
+      <div>
+        <h2 class="section-title">Open needs</h2>
+        <p class="section-sub">Pick one and pledge what you can. Individuals can pledge up to 20 items at a time.</p>
+        <div id="needs-list" class="grid"></div>
+      </div>
+      <aside class="panel">
+        <h3>&#127968; I'm an NGO</h3>
+        <p class="hint">Post what your people need.</p>
+        <form class="inline" data-action="new-need">
+          <input name="ngoName" placeholder="NGO name" required>
+          <input name="title" placeholder="What is needed (e.g. Blankets)" required>
+          <textarea name="description" rows="2" placeholder="Details (optional)"></textarea>
+          <div class="row2">
+            <select name="category">
+              <option value="BLANKET">Blankets</option>
+              <option value="FOOD">Food</option>
+              <option value="OTHER">Other</option>
+            </select>
+            <input name="quantity" type="number" min="1" placeholder="How many?" required>
+          </div>
+          <input name="area" placeholder="Area (e.g. Howrah)" required>
+          <button class="primary">Post need</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-bakery" hidden>
+    <div class="layout">
+      <div>
+        <h2 class="section-title">Fresh from the bakeries</h2>
+        <p class="section-sub">Leftovers that would be thrown away tonight. First NGO to claim gets the box.</p>
+        <div class="note">Allergen details are entered by the bakery. Please check with the bakery before eating.</div>
+        <div class="toolbar">
+          <label for="allergen-filter">Hide items containing:</label>
+          <select id="allergen-filter">
+            <option value="">Nothing</option>
+            <option value="gluten">Gluten</option>
+            <option value="milk">Milk</option>
+            <option value="eggs">Eggs</option>
+            <option value="nuts">Nuts</option>
+            <option value="soy">Soy</option>
+          </select>
+        </div>
+        <div id="listings" class="grid"></div>
+      </div>
+      <aside class="panel">
+        <h3>&#127838; I'm a bakery</h3>
+        <p class="hint">List what's left and when it can be collected.</p>
+        <form class="inline" data-action="new-listing">
+          <input name="bakeryName" placeholder="Bakery name" required>
+          <input name="item" placeholder="Item (e.g. Mixed pastries)" required>
+          <div class="row2">
+            <input name="quantity" type="number" min="1" placeholder="Quantity" required>
+            <input name="area" placeholder="Area" required>
+          </div>
+          <input name="allergens" placeholder="Allergens, comma separated (gluten, milk)">
+          <label class="muted">Collect by</label>
+          <input name="collectBy" type="datetime-local" required>
+          <button class="primary">List leftovers</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-wishes" hidden>
+    <div class="layout">
+      <div>
+        <h2 class="section-title">Santa's Wishlist</h2>
+        <p class="section-sub">One gift can make a winter. Pick a wish and it is yours to fulfil.</p>
+        <div class="note">Wishes are anonymous: only the gift and an age group are shown, never a child's name.</div>
+        <div id="wishes-list" class="grid"></div>
+      </div>
+      <aside class="panel">
+        <h3>&#127968; I'm an NGO</h3>
+        <p class="hint">Share a wish without naming the child.</p>
+        <form class="inline" data-action="new-wish">
+          <input name="ngoName" placeholder="NGO name" required>
+          <input name="gift" placeholder="Gift (e.g. Picture book)" required>
+          <div class="row2">
+            <input name="ageGroup" placeholder="Age group (6-8)" required>
+            <input name="area" placeholder="Area" required>
+          </div>
+          <button class="primary">Post wish</button>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-wheel" hidden>
+    <h2 class="section-title" style="text-align:center">Not sure where to start?</h2>
+    <p class="section-sub" style="text-align:center">Spin the wheel and help whatever it lands on. The gold slice picks a surprise from everything open.</p>
+    <div class="wheel-layout">
+      <div class="wheel-wrap">
+        <div class="pointer"></div>
+        <canvas id="wheel" width="360" height="360"></canvas>
+        <button class="hub" id="spin">SPIN</button>
+      </div>
+      <div id="result"></div>
+    </div>
+  </section>
+</main>
+
+<footer>No money is handled here. Donors pledge items and the NGO arranges pickup or delivery.<br>Built for AWS Winter Hacks 2026.</footer>
+<div id="toast"></div>
+
+<script>
+const API = "https://oduan0qb32.execute-api.ap-southeast-2.amazonaws.com/Prod";
+const $ = (s) => document.querySelector(s);
+const ICONS = { BLANKET: "\u{1F9E3}", FOOD: "\u{1F372}", GIFT: "\u{1F381}", WISH: "\u{1F381}", OTHER: "\u{1F4E6}" };
+const COLORS = ["#b3261e", "#e67e22", "#2f6f4e", "#c0392b", "#1f6f8b", "#8e44ad", "#d35400"];
+const state = { needs: [], listings: [] };
+let current = "needs";
+
+function esc(t) {
+  return String(t ?? "").replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { t.style.display = "none"; }, 4500);
+}
+
+async function call(path, method, body) {
+  const options = { method: method || "GET" };
+  if (body) {
+    options.headers = { "Content-Type": "application/json" };
+    options.body = JSON.stringify(body);
+  }
+  const res = await fetch(API + path, options);
+  if (res.status === 409) throw new Error("Too late! Someone else took it first, or not enough is left.");
+  if (res.status === 404) throw new Error("That item no longer exists.");
+  if (res.status >= 500) throw new Error("The server is waking up. Please try again in a few seconds.");
+  if (!res.ok) throw new Error("Please check your details (individuals can pledge up to 20 items).");
+  return res.json();
+}
+
+function timeLeft(iso) {
+  const ms = new Date(iso) - Date.now();
+  if (ms <= 0) return { text: "expired", urgent: true };
+  const m = Math.floor(ms / 60000);
+  const h = Math.floor(m / 60);
+  return { text: h > 0 ? `${h}h ${m % 60}m left` : `${m}m left`, urgent: m < 60 };
+}
+
+function needCard(n, wish) {
+  const pct = Math.round((n.qtyNeeded - n.qtyRemaining) * 100 / n.qtyNeeded);
+  const cls = wish ? "wish" : n.category === "FOOD" ? "food" : "";
+  const qtyField = wish
+    ? ""
+    : '<input name="quantity" type="number" min="1" value="1" required>';
+  const hidden = wish ? '<input type="hidden" name="quantity" value="1">' : "";
+  const status = wish ? "Still waiting for a gift" : `${n.qtyRemaining} of ${n.qtyNeeded} still needed`;
+  return `<div class="card ${cls}">
+    <div class="card-head">
+      <div class="icon">${ICONS[n.category] || ICONS.OTHER}</div>
+      <div><h3>${esc(n.title)}</h3><div class="muted">${esc(n.ngoName)} &middot; ${esc(n.area)}</div></div>
+    </div>
+    ${n.description ? `<p>${esc(n.description)}</p>` : ""}
+    <div class="bar"><div style="width:${pct}%"></div></div>
+    <div class="muted">${status}</div>
+    <form class="inline" data-action="pledge" data-id="${esc(n.id)}">
+      ${hidden}
+      <div class="row2">
+        <input name="donorName" placeholder="Your name" required>
+        <select name="donorType">
+          <option value="INDIVIDUAL">Individual</option>
+          <option value="BUSINESS">Business</option>
+        </select>
+      </div>
+      <div class="row2">
+        ${qtyField}
+        <select name="mode">
+          <option value="PICKUP">NGO picks up</option>
+          <option value="DELIVERY">I will deliver</option>
+        </select>
+      </div>
+      <button class="primary">${wish ? "I will gift this" : "Pledge"}</button>
+    </form>
+  </div>`;
+}
+
+function listingCard(l) {
+  const chips = l.allergens.length
+    ? l.allergens.map((a) => `<span class="chip">${esc(a)}</span>`).join("")
+    : '<span class="muted">No allergens listed</span>';
+  const left = timeLeft(l.collectBy);
+  const when = new Date(l.collectBy).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  return `<div class="card bakery">
+    <div class="card-head">
+      <div class="icon">&#129360;</div>
+      <div><h3>${esc(l.item)} &times; ${l.quantity}</h3><div class="muted">${esc(l.bakeryName)} &middot; ${esc(l.area)}</div></div>
+    </div>
+    <p>${chips}</p>
+    <div><span class="chip ${left.urgent ? "urgent" : ""}">&#9201; ${esc(left.text)}</span></div>
+    <div class="muted">Collect by ${esc(when)}</div>
+    <form class="inline" data-action="claim" data-id="${esc(l.id)}">
+      <input name="ngoName" placeholder="NGO name" required>
+      <button class="primary">Claim for our NGO</button>
+    </form>
+  </div>`;
+}
+
+function emptyState(icon, text) {
+  return `<div class="empty"><div class="big">${icon}</div><p>${esc(text)}</p></div>`;
+}
+
+function loadingState() {
+  return '<div class="loading">&#10052; Loading&hellip; the first load can take about 15 seconds while the server wakes up.</div>';
+}
+
+function renderStats() {
+  const open = state.needs.filter((n) => n.category !== "WISH");
+  const wishes = state.needs.filter((n) => n.category === "WISH");
+  $("#stat-needs").textContent = open.length;
+  $("#stat-items").textContent = open.reduce((sum, n) => sum + n.qtyRemaining, 0);
+  $("#stat-boxes").textContent = state.listings.length;
+  $("#stat-wishes").textContent = wishes.length;
+}
+
+function renderNeeds() {
+  const items = state.needs.filter((n) => n.category !== "WISH");
+  $("#needs-list").innerHTML = items.length
+    ? items.map((n) => needCard(n, false)).join("")
+    : emptyState("\u{1F389}", "Every need is covered right now. Check back soon!");
+}
+
+function renderWishes() {
+  const items = state.needs.filter((n) => n.category === "WISH");
+  $("#wishes-list").innerHTML = items.length
+    ? items.map((n) => needCard(n, true)).join("")
+    : emptyState("\u{1F381}", "No wishes waiting. Every wish has a gift!");
+}
+
+function renderListings() {
+  const filter = $("#allergen-filter").value;
+  const items = state.listings.filter((l) => !filter || !l.allergens.includes(filter));
+  $("#listings").innerHTML = items.length
+    ? items.map(listingCard).join("")
+    : emptyState("\u{1F956}", "No bakery boxes available right now.");
+}
+
+/* ---------- wheel ---------- */
+let slices = [];
+let allItems = [];
+let rotation = 0;
+let spinning = false;
+
+function short(t) {
+  return t.length > 12 ? t.slice(0, 11) + "\u2026" : t;
+}
+
+function buildWheel() {
+  allItems = [
+    ...state.needs.map((n) => ({
+      kind: "need", data: n,
+      label: `${ICONS[n.category] || ICONS.OTHER} ${short(n.title)}`,
+    })),
+    ...state.listings.map((l) => ({ kind: "listing", data: l, label: `\u{1F950} ${short(l.item)}` })),
+  ];
+  const pool = [...allItems].sort(() => Math.random() - 0.5).slice(0, 7);
+  slices = pool.concat([{ surprise: true, label: "\u{1F3B2} Surprise me" }]);
+  drawWheel();
+}
+
+function drawWheel() {
+  const c = $("#wheel");
+  const ctx = c.getContext("2d");
+  const R = c.width / 2;
+  const step = (2 * Math.PI) / slices.length;
+  ctx.clearRect(0, 0, c.width, c.height);
+  slices.forEach((s, i) => {
+    const a0 = -Math.PI / 2 + i * step;
+    ctx.beginPath();
+    ctx.moveTo(R, R);
+    ctx.arc(R, R, R - 4, a0, a0 + step);
+    ctx.closePath();
+    ctx.fillStyle = s.surprise ? "#f4c542" : COLORS[i % COLORS.length];
+    ctx.fill();
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(R, R);
+    ctx.rotate(a0 + step / 2);
+    ctx.textAlign = "right";
+    ctx.fillStyle = s.surprise ? "#2b2118" : "#fff";
+    ctx.font = "600 15px Inter, system-ui, sans-serif";
+    ctx.fillText(s.label, R - 22, 5);
+    ctx.restore();
+  });
+}
+
+function spin() {
+  if (spinning) return;
+  if (!allItems.length) {
+    toast("Nothing is open right now, so there is nothing to spin yet.");
+    return;
+  }
+  spinning = true;
+  $("#spin").disabled = true;
+  $("#result").innerHTML = "";
+  const i = Math.floor(Math.random() * slices.length);
+  const step = 360 / slices.length;
+  const jitter = (Math.random() - 0.5) * step * 0.6;
+  const offset = (((360 - (i + 0.5) * step + jitter) % 360) + 360) % 360;
+  rotation = Math.ceil(rotation / 360) * 360 + 360 * 5 + offset;
+  const c = $("#wheel");
+  const done = () => {
+    c.removeEventListener("transitionend", done);
+    spinning = false;
+    $("#spin").disabled = false;
+    reveal(slices[i]);
+  };
+  c.addEventListener("transitionend", done);
+  c.style.transform = `rotate(${rotation}deg)`;
+}
+
+function reveal(slice) {
+  const item = slice.surprise ? allItems[Math.floor(Math.random() * allItems.length)] : slice;
+  const card = item.kind === "listing"
+    ? listingCard(item.data)
+    : needCard(item.data, item.data.category === "WISH");
+  $("#result").innerHTML = `<h3>The wheel picked&hellip;</h3>${card}`;
+}
+
+/* ---------- data and tabs ---------- */
+function renderAll() {
+  renderStats();
+  renderNeeds();
+  renderWishes();
+  renderListings();
+  buildWheel();
+}
+
+async function refreshAll() {
+  try {
+    const [needs, listings] = await Promise.all([call("/needs"), call("/listings")]);
+    state.needs = needs;
+    state.listings = listings;
+    renderAll();
+  } catch (e) {
+    const msg = `<div class="loading">${esc(e.message)}</div>`;
+    $("#needs-list").innerHTML = msg;
+    $("#wishes-list").innerHTML = msg;
+    $("#listings").innerHTML = msg;
+    toast(e.message);
+  }
+}
+
+function show(tab) {
+  current = tab;
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll("main section").forEach((s) => { s.hidden = s.id !== "tab-" + tab; });
+}
+
+document.querySelector("#tabs").addEventListener("click", (ev) => {
+  if (ev.target.dataset.tab) show(ev.target.dataset.tab);
+});
+document.querySelectorAll("[data-go]").forEach((b) => {
+  b.addEventListener("click", () => {
+    show(b.dataset.go);
+    $("#tabs").scrollIntoView({ behavior: "smooth" });
+  });
+});
+$("#allergen-filter").addEventListener("change", renderListings);
+$("#spin").addEventListener("click", spin);
+
+document.addEventListener("submit", async (ev) => {
+  const form = ev.target;
+  const action = form.dataset.action;
+  if (!action) return;
+  ev.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  const button = form.querySelector("button");
+  button.disabled = true;
+  try {
+    if (action === "pledge") {
+      const need = await call(`/needs/${form.dataset.id}/pledges`, "POST", { ...d, quantity: Number(d.quantity) });
+      toast(need.status === "FULFILLED" ? "\u{1F389} Fully covered! Thank you!" : "Thank you! Your pledge is recorded.");
+    } else if (action === "claim") {
+      await call(`/listings/${form.dataset.id}/claim`, "POST", { ngoName: d.ngoName });
+      toast("Claimed! Please collect before the deadline.");
+    } else if (action === "new-need") {
+      await call("/needs", "POST", { ...d, quantity: Number(d.quantity) });
+      toast("Need posted.");
+      form.reset();
+    } else if (action === "new-wish") {
+      await call("/needs", "POST", {
+        ngoName: d.ngoName, title: d.gift, description: "Age group: " + d.ageGroup,
+        category: "WISH", area: d.area, quantity: 1,
+      });
+      toast("Wish posted.");
+      form.reset();
+    } else if (action === "new-listing") {
+      await call("/listings", "POST", {
+        bakeryName: d.bakeryName, item: d.item, quantity: Number(d.quantity),
+        allergens: d.allergens.split(",").map((x) => x.trim()).filter(Boolean),
+        area: d.area, collectBy: new Date(d.collectBy).toISOString(),
+      });
+      toast("Leftovers listed.");
+      form.reset();
+    }
+    $("#result").innerHTML = "";
+    await refreshAll();
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+show("needs");
+$("#needs-list").innerHTML = loadingState();
+$("#wishes-list").innerHTML = loadingState();
+$("#listings").innerHTML = loadingState();
+refreshAll();
+</script>
+</body>
+</html>
