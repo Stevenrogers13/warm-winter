@@ -1,127 +1,150 @@
-# backend
+# Warm Winter
 
-This project contains source code and supporting files for a serverless application that you can deploy with the SAM CLI. It includes the following files and folders.
+A community winter drive where NGOs post what they need, donors and bakeries step in, and every pledge and every claim is counted exactly once. Nothing gets double-booked, and no money is ever handled.
 
-- HelloWorldFunction/src/main - Code for the application's Lambda function.
-- events - Invocation events that you can use to invoke the function.
-- HelloWorldFunction/src/test - Unit tests for the application code. 
-- template.yaml - A template that defines the application's AWS resources.
+Built for **AWS Winter Hacks 2026** (WeMakeDevs x AWS Builder Center). Team: SECRET_SANTA.
 
-The application uses several AWS resources, including Lambda functions and an API Gateway API. These resources are defined in the `template.yaml` file in this project. You can update the template to add AWS resources through the same deployment process that updates your application code.
+- **Live site:** https://main.d3f7l6f4g2tn3u.amplifyapp.com
+- **Demo video:** [ADD YOUTUBE LINK HERE]
+- **API base URL:** https://oduan0qb32.execute-api.ap-southeast-2.amazonaws.com/Prod
 
-If you prefer to use an integrated development environment (IDE) to build and test your application, you can use the AWS Toolkit.  
-The AWS Toolkit is an open source plug-in for popular IDEs that uses the SAM CLI to build and deploy serverless applications on AWS. The AWS Toolkit also adds a simplified step-through debugging experience for Lambda function code. See the following links to get started.
+> The data on the live site is fictional demo data. Names, NGOs and contact details are made up.
 
-* [CLion](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [GoLand](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [IntelliJ](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [WebStorm](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [Rider](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [PhpStorm](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [PyCharm](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [RubyMine](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [DataGrip](https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html)
-* [VS Code](https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/welcome.html)
-* [Visual Studio](https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/welcome.html)
+---
 
-## Deploy the sample application
+## The problem
 
-The Serverless Application Model Command Line Interface (SAM CLI) is an extension of the AWS CLI that adds functionality for building and testing Lambda applications. It uses Docker to run your functions in an Amazon Linux environment that matches Lambda. It can also emulate your application's build environment and API.
+Every winter, NGOs run out of blankets and warm clothes while bakeries throw away good food at closing time and ordinary people do not know whom to give to. Donation drives often fail in small ways: two donors send the same thing, a box of food is claimed twice, or a request stays open long after it was met.
 
-To use the SAM CLI, you need the following tools.
+## What Warm Winter does
 
-* SAM CLI - [Install the SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install.html)
-* java21 - [Install the Java 21](https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/downloads-list.html)
-* Maven - [Install Maven](https://maven.apache.org/install.html)
-* Docker - [Install Docker community edition](https://hub.docker.com/search/?type=edition&offering=community)
+| Feature | How it works |
+|---|---|
+| **Needs and pledges** | An NGO posts a need with a count (blankets, warm clothing, food, other). Donors pledge items and the count drops instantly. At zero the need is fulfilled and leaves the open list. |
+| **Bakery leftovers** | A bakery lists leftovers with quantity, allergens and a collect-by time. The first NGO to claim gets it. Expired listings disappear. |
+| **Offers from anyone** | A person, bakery, business or NGO with surplus can offer items without waiting for a request. The first NGO to claim gets the offer. Food must be sealed, packaged and have an expiry date. |
+| **Santa's Wishlist** | NGOs share anonymous children's wishes (age group, interests, suggested gifts and a most-wished-for gift). Donors pick a gift, or let the site pick a child for them. |
+| **Spin the wheel** | Can't decide? Spin a wheel of open needs, bakery boxes, offers and wishes, with a surprise slice. |
+| **Filters and urgency** | Category chips, area filter and needed-by dates, with urgent items highlighted and listed first. |
+| **WhatsApp sharing** | Every card has a share button. |
 
-To build and deploy your application for the first time, run the following in your shell:
+### Privacy and safety by design
+
+- **No money.** Donors pledge items; the NGO arranges pickup or delivery.
+- **Children are anonymous.** Wishes show only an age group, interests and gift ideas. No names, photos, videos or schools.
+- **Contact details stay private.** A donor's contact is hidden in every list and is revealed only to the NGO that claims the offer.
+- **Food safety.** Only sealed, packaged food within its expiry date can be offered. Bakery allergen details are entered by the bakery, with a check-with-the-bakery note.
+- **Fair limits.** Individuals can pledge up to 20 items at a time, and the API is throttled.
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Donor, NGO or bakery<br/>in a browser] --> A[AWS Amplify<br/>static site]
+    A -->|HTTPS + JSON| G[Amazon API Gateway<br/>REST API with throttling]
+    G --> L[AWS Lambda<br/>Java 21 + Spring Boot<br/>SnapStart]
+    L --> D1[(DynamoDB<br/>NeedsTable)]
+    L --> D2[(DynamoDB<br/>PledgesTable)]
+    L --> D3[(DynamoDB<br/>ListingsTable)]
+    L --> D4[(DynamoDB<br/>OffersTable)]
+    L -.logs.-> C[Amazon CloudWatch]
+    S[AWS SAM / CloudFormation] -.deploys.-> G
+    S -.deploys.-> L
+    S -.deploys.-> D1
+```
+
+### AWS services used
+
+| Service | What it does here |
+|---|---|
+| **AWS Lambda** | Runs the whole API (Java 21, Spring Boot) with **SnapStart** to cut cold starts. |
+| **Amazon API Gateway** | Public REST API, with rate and burst throttling. |
+| **Amazon DynamoDB** | Four on-demand tables: needs, pledges, bakery listings, offers. |
+| **AWS Amplify Hosting** | Serves the static website over HTTPS. |
+| **AWS CloudFormation via AWS SAM** | The whole backend is infrastructure as code in one `template.yaml`. |
+| **Amazon CloudWatch** | Logs and metrics for the Lambda function and API. |
+| **AWS IAM** | Least-privilege access: the function can only use its own tables (SAM policy templates). |
+
+AWS open-source tools used: **AWS SAM CLI**, **aws-serverless-java-container** (Spring Boot on Lambda) and the **AWS SDK for Java v2**.
+
+---
+
+## The part that matters most: no double-booking
+
+Both important actions are a single atomic DynamoDB operation, so two people acting at the same moment can never both win.
+
+- **Pledge:** one `TransactWriteItems` call lowers the remaining count (`qtyRemaining = qtyRemaining - :q`) with the condition `qtyRemaining >= :q`, and writes the pledge record in the same transaction. If the count is too low, nothing is written and the API returns **409 Conflict**.
+- **Claim (bakery box or offer):** one `UpdateItem` with the condition `status = AVAILABLE` and the item not yet expired. The first claim succeeds; any later claim gets **409 Conflict**.
+
+I tested both live: a pledge larger than the remaining count and a second claim on the same item each returned 409.
+
+### Performance
+
+Measured on the deployed function (1024 MB, Java 21):
+
+- Before SnapStart: first request about 15 s.
+- With SnapStart: first request about 4.3 s, warm requests about 0.67 s.
+
+---
+
+## API
+
+| Method and path | Purpose |
+|---|---|
+| `POST /needs` | NGO posts a need or a wish |
+| `GET /needs` | Open needs (count remaining above zero) |
+| `POST /needs/{id}/pledges` | Pledge items (atomic) |
+| `POST /listings` | Bakery lists leftovers |
+| `GET /listings?excludeAllergen=gluten` | Available boxes, optionally hiding an allergen |
+| `POST /listings/{id}/claim` | NGO claims a box (atomic) |
+| `POST /offers` | Anyone offers items |
+| `GET /offers?area=Howrah&category=TOYS` | Available offers |
+| `POST /offers/{id}/claim` | NGO claims an offer (atomic); response includes the donor's contact if they shared one |
+
+---
+
+## Project layout
+
+```
+backend/
+  template.yaml          # SAM template: API, Lambda, four DynamoDB tables
+  api/                   # Spring Boot application (Java 21)
+frontend/
+  index.html             # single-page site (vanilla JavaScript)
+scripts/
+  seed.ps1               # demo needs, wishes and bakery boxes
+  seed-offers.ps1        # demo offers
+```
+
+## Run and deploy it yourself
+
+Requirements: Java 21, Maven, AWS CLI, AWS SAM CLI, Docker.
 
 ```bash
+cd backend
 sam build
 sam deploy --guided
 ```
 
-The first command will build the source of your application. The second command will package and deploy your application to AWS, with a series of prompts:
+Copy the `ApiUrl` output into the `API` constant at the top of the script in `frontend/index.html`, then host that file anywhere static, for example AWS Amplify. Optionally run the scripts in `scripts/` to load demo data.
 
-* **Stack Name**: The name of the stack to deploy to CloudFormation. This should be unique to your account and region, and a good starting point would be something matching your project name.
-* **AWS Region**: The AWS region you want to deploy your app to.
-* **Confirm changes before deploy**: If set to yes, any change sets will be shown to you before execution for manual review. If set to no, the AWS SAM CLI will automatically deploy application changes.
-* **Allow SAM CLI IAM role creation**: Many AWS SAM templates, including this example, create AWS IAM roles required for the AWS Lambda function(s) included to access AWS services. By default, these are scoped down to minimum required permissions. To deploy an AWS CloudFormation stack which creates or modifies IAM roles, the `CAPABILITY_IAM` value for `capabilities` must be provided. If permission isn't provided through this prompt, to deploy this example you must explicitly pass `--capabilities CAPABILITY_IAM` to the `sam deploy` command.
-* **Save arguments to samconfig.toml**: If set to yes, your choices will be saved to a configuration file inside the project, so that in the future you can just re-run `sam deploy` without parameters to deploy changes to your application.
+No secrets are stored in this repository, and no access keys are used.
 
-You can find your API Gateway Endpoint URL in the output values displayed after deployment.
+---
 
-## Use the SAM CLI to build and test locally
+## AI tools used
 
-Build your application with the `sam build` command.
+I used **Claude (Anthropic)** as an AI assistant throughout: planning the architecture, explaining AWS concepts and helping to write and debug the Java backend, the SAM template, the frontend and this README. I ran, tested and deployed everything myself and made the product decisions.
 
-```bash
-backend$ sam build
-```
+## Credits
 
-The SAM CLI installs dependencies defined in `HelloWorldFunction/pom.xml`, creates a deployment package, and saves it in the `.aws-sam/build` folder.
+- **Built by:** Raghav (GitHub: Stevenrogers13, hackathon handle @raghav_132004), civil engineering student at IIEST Shibpur.
+- **Design advice:** Swarnima Kumari gave design ideas and feedback, including the idea of suggesting a child's wish with pre-selected gift options. They did not write code.
+- **Open-source libraries:** Spring Boot, aws-serverless-java-container, AWS SDK for Java v2. Fonts: Fraunces and Inter (Google Fonts, SIL Open Font License).
+- Code is released under the MIT licence (see `LICENSE`).
 
-Test a single function by invoking it directly with a test event. An event is a JSON document that represents the input that the function receives from the event source. Test events are included in the `events` folder in this project.
+## Roadmap
 
-Run functions locally and invoke them with the `sam local invoke` command.
-
-```bash
-backend$ sam local invoke HelloWorldFunction --event events/event.json
-```
-
-The SAM CLI can also emulate your application's API. Use the `sam local start-api` to run the API locally on port 3000.
-
-```bash
-backend$ sam local start-api
-backend$ curl http://localhost:3000/
-```
-
-The SAM CLI reads the application template to determine the API's routes and the functions that they invoke. The `Events` property on each function's definition includes the route and method for each path.
-
-```yaml
-      Events:
-        HelloWorld:
-          Type: Api
-          Properties:
-            Path: /hello
-            Method: get
-```
-
-## Add a resource to your application
-The application template uses AWS Serverless Application Model (AWS SAM) to define application resources. AWS SAM is an extension of AWS CloudFormation with a simpler syntax for configuring common serverless application resources such as functions, triggers, and APIs. For resources not included in [the SAM specification](https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md), you can use standard [AWS CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-template-resource-type-ref.html) resource types.
-
-## Fetch, tail, and filter Lambda function logs
-
-To simplify troubleshooting, SAM CLI has a command called `sam logs`. `sam logs` lets you fetch logs generated by your deployed Lambda function from the command line. In addition to printing the logs on the terminal, this command has several nifty features to help you quickly find the bug.
-
-`NOTE`: This command works for all AWS Lambda functions; not just the ones you deploy using SAM.
-
-```bash
-backend$ sam logs -n HelloWorldFunction --stack-name backend --tail
-```
-
-You can find more information and examples about filtering Lambda function logs in the [SAM CLI Documentation](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-logging.html).
-
-## Unit tests
-
-Tests are defined in the `HelloWorldFunction/src/test` folder in this project.
-
-```bash
-backend$ cd HelloWorldFunction
-HelloWorldFunction$ mvn test
-```
-
-## Cleanup
-
-To delete the sample application that you created, use the AWS CLI. Assuming you used your project name for the stack name, you can run the following:
-
-```bash
-sam delete --stack-name backend
-```
-
-## Resources
-
-See the [AWS SAM developer guide](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html) for an introduction to SAM specification, the SAM CLI, and serverless application concepts.
-
-Next, you can use AWS Serverless Application Repository to deploy ready to use Apps that go beyond hello world samples and learn how authors developed their applications: [AWS Serverless Application Repository main page](https://aws.amazon.com/serverless/serverlessrepo/)
+Ideas not built yet: area-based email or SMS alerts with Amazon SNS, text-only impact stories from NGOs after the season, sign-in with Amazon Cognito, private donor-to-NGO message threads, and Hindi and Bengali language options. Videos or photos of children are deliberately out of scope for privacy and consent reasons.
