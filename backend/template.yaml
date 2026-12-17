@@ -12,13 +12,46 @@ Globals:
     Environment:
       Variables:
         MAIN_CLASS: com.warmwinter.api.ApiApplication
+        NEEDS_TABLE: !Ref NeedsTable
+        PLEDGES_TABLE: !Ref PledgesTable
 
 Resources:
+  NeedsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
+  PledgesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: needId
+          AttributeType: S
+        - AttributeName: pledgeId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: needId
+          KeyType: HASH
+        - AttributeName: pledgeId
+          KeyType: RANGE
+
   ApiFunction:
     Type: AWS::Serverless::Function
     Properties:
       CodeUri: api
       Handler: com.amazonaws.serverless.proxy.spring.SpringDelegatingLambdaContainerHandler
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref NeedsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref PledgesTable
       Events:
         Proxy:
           Type: Api
