@@ -16,6 +16,7 @@ Globals:
         PLEDGES_TABLE: !Ref PledgesTable
         LISTINGS_TABLE: !Ref ListingsTable
         OFFERS_TABLE: !Ref OffersTable
+        ALERTS_TOPIC: !Ref AlertsTopic
 
   Api:
     MethodSettings:
@@ -73,6 +74,10 @@ Resources:
         - AttributeName: id
           KeyType: HASH
 
+  AlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      DisplayName: Warm Winter alerts
 
   ApiFunction:
     Type: AWS::Serverless::Function
@@ -91,6 +96,12 @@ Resources:
             TableName: !Ref ListingsTable
         - DynamoDBCrudPolicy:
             TableName: !Ref OffersTable
+        - Statement:
+            - Effect: Allow
+              Action:
+                - sns:Publish
+                - sns:Subscribe
+              Resource: !Ref AlertsTopic
       Events:
         Proxy:
           Type: Api

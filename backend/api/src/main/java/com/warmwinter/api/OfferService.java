@@ -34,10 +34,12 @@ public class OfferService {
     private static final ZoneId INDIA = ZoneId.of("Asia/Kolkata");
 
     private final DynamoDbClient db;
+    private final AlertService alerts;
     private final String table = System.getenv("OFFERS_TABLE");
 
-    public OfferService(DynamoDbClient db) {
+    public OfferService(DynamoDbClient db, AlertService alerts) {
         this.db = db;
+        this.alerts = alerts;
     }
 
     public Offer create(OfferRequest r) {
@@ -88,6 +90,8 @@ public class OfferService {
         putIfPresent(map, "contact", clean(r.contact(), 80));
 
         db.putItem(PutItemRequest.builder().tableName(table).item(map).build());
+        alerts.publish(area, "Free offer in " + area,
+                r.quantity() + " x " + item + " offered free in " + area + ". NGOs can claim it on Warm Winter.");
         return toOffer(map, false);
     }
 

@@ -27,10 +27,12 @@ import software.amazon.awssdk.services.dynamodb.model.UpdateItemRequest;
 public class ListingService {
 
     private final DynamoDbClient db;
+    private final AlertService alerts;
     private final String table = System.getenv("LISTINGS_TABLE");
 
-    public ListingService(DynamoDbClient db) {
+    public ListingService(DynamoDbClient db, AlertService alerts) {
         this.db = db;
+        this.alerts = alerts;
     }
 
     public Listing create(ListingRequest r) {
@@ -69,6 +71,9 @@ public class ListingService {
         row.put("createdAt", s(now.toString()));
 
         db.putItem(PutItemRequest.builder().tableName(table).item(row).build());
+        alerts.publish(area, "Fresh bakery boxes in " + area,
+                bakeryName + " listed " + r.quantity() + " x " + item + " in " + area
+                        + ". Collect by " + collectBy + ". The first NGO to claim it gets it.");
         return toListing(row);
     }
 

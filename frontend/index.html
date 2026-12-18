@@ -237,6 +237,12 @@ nav button { font-size:1rem; padding:12px 18px; }
 .nearby { font-size:.85rem; color:var(--green); margin:-2px 0 0; }
 .check { display:flex; gap:8px; align-items:flex-start; font-size:.9rem; }
 .check input { width:auto; margin-top:4px; }
+#alertbox { max-width:560px; margin:10px auto 0; padding:18px 16px; background:#fff; border:1px solid var(--line); border-radius:16px; text-align:left; }
+#alertbox h3 { margin:0 0 4px; font-family:'Fraunces',serif; font-size:1.15rem; }
+#alertbox p { margin:0 0 10px; color:var(--muted); font-size:.95rem; }
+#alertbox .row { display:flex; flex-wrap:wrap; gap:8px; }
+#alertbox .row input { flex:1 1 180px; min-height:48px; }
+#alertbox button { min-height:48px; padding:0 20px; border:0; border-radius:999px; background:var(--red-dark); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
 footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-size:.88rem; }
 #toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--ink); color:#fff; padding:13px 22px; border-radius:12px; display:none; max-width:92%; z-index:20; box-shadow:0 8px 30px rgba(0,0,0,.3); }
 
@@ -508,6 +514,16 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
   </section>
 </main>
 
+<section id="alertbox" aria-labelledby="alerttitle">
+  <h3 id="alerttitle">🔔 Get alerts for your area</h3>
+  <p>Enter your email and your town. We will email you when new needs, bakery boxes or free offers appear there. Leave the town empty for every area.</p>
+  <form id="alertform" class="row">
+    <input type="email" id="alertemail" placeholder="Your email" aria-label="Your email" required maxlength="120">
+    <input type="text" id="alertarea" placeholder="Your area, e.g. Howrah" aria-label="Your area" maxlength="60">
+    <button type="submit">Notify me</button>
+  </form>
+  <p style="margin:8px 0 0;font-size:.85rem">AWS will first send you a confirmation email. Click the link in it. You can unsubscribe from any alert.</p>
+</section>
 <footer>No money is handled here. Donors pledge or offer items and the NGO arranges pickup or delivery.<br>Built for AWS Winter Hacks 2026.</footer>
 <div id="toast"></div>
 
@@ -552,6 +568,26 @@ async function call(path, method, body, badMessage) {
   if (!res.ok) throw new Error(badMessage || "Please check your details and try again.");
   return res.json();
 }
+
+$("#alertform").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector("button");
+  btn.disabled = true;
+  try {
+    const r = await call("/alerts", "POST", {
+      email: $("#alertemail").value.trim(),
+      area: $("#alertarea").value.trim()
+    }, "Please check the email and area and try again.");
+    toast(r.status === "ALREADY_SUBSCRIBED"
+      ? "You are already subscribed with different settings. Unsubscribe from an old email first."
+      : "Almost done! Open the email from AWS and click Confirm subscription.");
+    if (r.status !== "ALREADY_SUBSCRIBED") e.target.reset();
+  } catch (err) {
+    toast(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 function timeLeft(iso) {
   const ms = new Date(iso) - Date.now();

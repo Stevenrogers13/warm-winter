@@ -36,11 +36,13 @@ public class NeedService {
     private static final int INDIVIDUAL_MAX_PER_PLEDGE = 20;
 
     private final DynamoDbClient db;
+    private final AlertService alerts;
     private final String needsTable = System.getenv("NEEDS_TABLE");
     private final String pledgesTable = System.getenv("PLEDGES_TABLE");
 
-    public NeedService(DynamoDbClient db) {
+    public NeedService(DynamoDbClient db, AlertService alerts) {
         this.db = db;
+        this.alerts = alerts;
     }
 
     public Need create(NeedRequest r) {
@@ -96,6 +98,15 @@ public class NeedService {
         }
 
         db.putItem(PutItemRequest.builder().tableName(needsTable).item(item).build());
+        if (category.equals("WISH")) {
+            alerts.publish(area, "New winter wish in " + area,
+                    "A child's wish (" + title.replace("Wish for ", "") + ") was posted by " + ngoName + " in " + area
+                            + ". The wish is anonymous. Be their Secret Santa.");
+        } else {
+            alerts.publish(area, "New need in " + area,
+                    ngoName + " needs " + r.quantity() + " x " + title + " in " + area
+                            + (neededBy != null ? ". Needed by " + neededBy + "." : "."));
+        }
         return toNeed(item);
     }
 
