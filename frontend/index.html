@@ -44,7 +44,7 @@ h1, h2, h3 { font-family:Fraunces, Georgia, serif; line-height:1.15; }
 .stat span { font-size:.85rem; opacity:.9; }
 
 /* ---------- how it works ---------- */
-.how { max-width:960px; margin:-50px auto 0; padding:0 16px; position:relative; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+.how { max-width:960px; margin:-44px auto 0; padding:0 16px; position:relative; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
 .how div { background:var(--card); border-radius:16px; padding:18px; box-shadow:var(--shadow); border:1px solid var(--line); }
 .how .n { font-size:1.6rem; }
 .how h3 { margin:6px 0 4px; font-size:1.1rem; }
@@ -121,15 +121,18 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .featured-box { margin-bottom:18px; padding:16px; background:#fff6d6; border:2px dashed var(--gold); border-radius:18px; }
 .featured-box h3 { margin:0 0 10px; }
 /* ---------- tree home ---------- */
-.hero { padding:30px 16px 90px; }
-.hero h1 { margin:0 0 8px; }
-.hero p.lead { margin:0 auto 14px; }
-.tap-banner { display:inline-flex; align-items:center; gap:10px; margin:4px auto 20px; padding:12px 24px; border-radius:999px; background:#fff3d0; color:#7a1d14; font-weight:700; font-size:clamp(1.1rem,3.4vw,1.4rem); animation:bannerglow 2.4s ease-in-out infinite; }
+.hero { padding:12px 16px 70px; }
+.hero h1 { margin:0; font-size:clamp(1.35rem,2.6vw,2.05rem); line-height:1.15; }
+.hero .eyebrow { font-size:.78rem; padding:4px 12px; margin:0 0 6px; }
+.hero-top { display:flex; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; max-width:1080px; margin:0 auto 6px; padding-right:60px; text-align:left; }
+@media (max-width:700px) { .hero-top { justify-content:center; text-align:center; padding-right:0; } .hero-title { padding:0 52px; } }
+.tap-banner { display:inline-flex; align-items:center; gap:8px; margin:0; padding:8px 18px; border-radius:999px; background:#fff3d0; color:#7a1d14; font-weight:700; font-size:clamp(1rem,2.2vw,1.15rem); animation:bannerglow 2.4s ease-in-out infinite; }
 .tap-banner .hand { display:inline-block; animation:hand 1.2s ease-in-out infinite; }
 @keyframes hand { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
 @keyframes bannerglow { 0%,100% { box-shadow:0 0 0 3px var(--gold),0 0 14px rgba(245,197,66,.5); } 50% { box-shadow:0 0 0 3px var(--gold),0 0 36px rgba(245,197,66,.95); } }
-.home-grid { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:26px; align-items:center; text-align:left; max-width:1080px; margin:0 auto; }
-.stage-wrap { justify-self:center; width:min(100%,480px); }
+.home-grid { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:26px; align-items:start; text-align:left; max-width:1080px; margin:0 auto; }
+.stage-wrap { justify-self:center; width:min(100%,480px,calc((100vh - 165px) * .793)); min-width:260px; }
+@supports (height:100svh) { .stage-wrap { width:min(100%,480px,calc((100svh - 165px) * .793)); } }
 .stage { position:relative; width:100%; aspect-ratio:460/580; container-type:inline-size; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
 .stage > svg { width:100%; height:100%; display:block; overflow:visible; }
 .ornament { position:absolute; translate:-50% 0; transform-origin:50% 0; display:flex; flex-direction:column; align-items:center; background:none; border:0; padding:0; cursor:pointer; color:#fff; font:inherit; animation:sway var(--dur,4s) ease-in-out var(--del,0s) infinite alternate; -webkit-tap-highlight-color:transparent; }
@@ -154,8 +157,8 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .turn button { width:48px; height:48px; border-radius:50%; border:2px solid rgba(255,255,255,.75); background:rgba(255,255,255,.14); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
 .turn button:hover, .turn button:focus-visible { background:rgba(255,255,255,.3); outline:none; }
 .h-card { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:20px; backdrop-filter:blur(4px); }
-.h-overall { display:flex; align-items:center; gap:18px; padding:14px 18px; }
-.h-ring { width:92px; height:92px; flex:none; position:relative; }
+.h-overall { display:flex; align-items:center; gap:18px; padding:10px 18px; }
+.h-ring { width:76px; height:76px; flex:none; position:relative; }
 .h-ring svg { width:100%; height:100%; transform:rotate(-90deg); }
 .h-ring .track { stroke:rgba(255,255,255,.25); }
 .h-ring .prog { stroke:var(--gold); stroke-linecap:round; transition:stroke-dashoffset 1.4s ease; }
@@ -163,12 +166,12 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .h-tot { display:flex; gap:26px; flex-wrap:wrap; }
 .h-tot .n { font-family:Fraunces,Georgia,serif; font-size:2rem; font-weight:700; line-height:1; }
 .h-tot .t { font-size:.95rem; margin-top:4px; }
-.h-rows { margin-top:12px; padding:8px; display:grid; gap:4px; }
-.hrow { display:grid; grid-template-columns:34px minmax(0,1fr) 20px; gap:12px; align-items:center; text-align:left; width:100%; min-height:60px; padding:10px 12px; border-radius:14px; border:1px solid transparent; background:none; color:#fff; font:inherit; cursor:pointer; }
+.h-rows { margin-top:10px; padding:6px; display:grid; gap:2px; }
+.hrow { display:grid; grid-template-columns:34px minmax(0,1fr) 20px; gap:12px; align-items:center; text-align:left; width:100%; min-height:52px; padding:6px 12px; border-radius:14px; border:1px solid transparent; background:none; color:#fff; font:inherit; cursor:pointer; }
 .hrow:hover, .hrow:focus-visible { background:rgba(255,255,255,.14); border-color:rgba(245,197,66,.85); outline:none; }
 .hrow .ic { font-size:1.6rem; text-align:center; }
-.hrow b { display:block; font-size:1.08rem; }
-.hrow small { display:block; font-size:.95rem; opacity:.95; }
+.hrow b { display:block; font-size:1.02rem; }
+.hrow small { display:block; font-size:.9rem; line-height:1.3; opacity:.95; }
 .hrow .cnt { color:var(--gold); font-weight:600; opacity:1; }
 .hrow .go { font-size:1.5rem; opacity:.9; }
 .h-bar { height:6px; border-radius:3px; background:rgba(255,255,255,.25); margin-top:6px; overflow:hidden; }
@@ -271,10 +274,13 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
 <header class="hero" id="home">
   <button class="textsize" aria-label="Make the text bigger" title="Text size">A+</button>
   <div class="hero-inner">
-    <span class="eyebrow">&#10052; Community winter drive</span>
-    <h1>Keep every neighbour warm this winter</h1>
-    <p class="lead">NGOs ask, neighbours give. Every pledge is counted exactly once.</p>
-    <p class="tap-banner"><span class="hand" aria-hidden="true">&#128070;</span> Tap a glowing bulb to start</p>
+    <div class="hero-top">
+      <div class="hero-title">
+        <span class="eyebrow">&#10052; Community winter drive</span>
+        <h1>Keep every neighbour warm this winter</h1>
+      </div>
+      <p class="tap-banner"><span class="hand" aria-hidden="true">&#128070;</span> Tap a glowing bulb to start</p>
+    </div>
     <div class="home-grid">
       <div class="stage-wrap">
         <div class="stage" id="stage">
@@ -1443,38 +1449,85 @@ const ROWS = BULBS.concat([{ id: "stories", label: "Stories", icon: "\u{1F48C}",
     const t = tiers[i];
     el("path", { d: tierPath(t), fill: t.c, stroke: t.c, "stroke-width": 14, "stroke-linejoin": "round" }, tiersG);
   }
-  tiers.forEach((t) => el("path", {
-    d: "M" + (CX - t.h * 0.78) + " " + (t.b - 26) + " Q" + CX + " " + (t.b + 12) + " " + (CX + t.h * 0.78) + " " + (t.b - 26),
-    stroke: "#FFF3D0", "stroke-width": 3, fill: "none", "stroke-dasharray": "1 9", "stroke-linecap": "round",
-  }, garG));
+  /* the tree is a cone: decorations sit at an angle around it and turn with it */
+  const half = (y) => {
+    let w = 0;
+    tiers.forEach((t) => { if (y >= t.a && y <= t.b) w = Math.max(w, t.h * (y - t.a) / (t.b - t.a)); });
+    return w;
+  };
+  const ticksG = el("g", {}, svg), garG2 = el("g", {}, svg), litG2 = el("g", {}, svg);
+  tiersG.parentNode.insertBefore(ticksG, garG);
   let seed = 11;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  const spot = (t, lo, hi) => {
-    const y = t.a + (t.b - t.a) * (lo + (hi - lo) * rnd());
-    const half = t.h * (y - t.a) / (t.b - t.a) * 0.8;
-    return [CX + (rnd() * 2 - 1) * half, y];
+  const decor = [];
+  const addDecor = (parent, y, ph, rho, build) => {
+    const g = el("g", {}, parent);
+    build(g);
+    decor.push({ g, y, ph, rho });
   };
+  /* needle marks: the main sign that the tree is really turning */
+  for (let i = 0; i < 90; i++) {
+    const y = 95 + rnd() * 395;
+    addDecor(ticksG, y, rnd() * 360, 0.55 + rnd() * 0.4, (g) =>
+      el("path", { d: "M-6,1 Q0,-4 6,1", stroke: "rgba(255,255,255,.2)", "stroke-width": 2.2, fill: "none", "stroke-linecap": "round" }, g));
+  }
   const ballColors = ["#E5484D", "#F5C542", "#FFF3D0", "#E87A90"];
   let n = 0;
   tiers.forEach((t) => {
     for (let j = 0; j < t.balls; j++) {
-      const q = spot(t, .45, .8);
-      el("circle", { cx: q[0], cy: q[1], r: 6, fill: ballColors[(n++) % 4] }, litG);
-      el("circle", { cx: q[0] - 2, cy: q[1] - 2, r: 1.8, fill: "rgba(255,255,255,.85)" }, litG);
+      const y = t.a + (t.b - t.a) * (0.45 + 0.35 * rnd());
+      const c = ballColors[(n++) % 4];
+      addDecor(litG2, y, rnd() * 360, 0.8, (g) => {
+        el("circle", { cx: 0, cy: 0, r: 6, fill: c }, g);
+        el("circle", { cx: -2, cy: -2, r: 1.8, fill: "rgba(255,255,255,.85)" }, g);
+      });
     }
     for (let k = 0; k < t.lights; k++) {
-      const q = spot(t, .3, .9);
-      const l = el("circle", { cx: q[0], cy: q[1], r: 3.4, "class": "lt", fill: k % 3 === 0 ? "#FFE08A" : k % 3 === 1 ? "#FFB4A8" : "#FFF3D0" }, litG);
-      l.style.animationDelay = (rnd() * 2).toFixed(2) + "s";
+      const y = t.a + (t.b - t.a) * (0.3 + 0.6 * rnd());
+      const c = k % 3 === 0 ? "#FFE08A" : k % 3 === 1 ? "#FFB4A8" : "#FFF3D0";
+      const delay = (rnd() * 2).toFixed(2) + "s";
+      addDecor(litG2, y, rnd() * 360, 0.85, (g) => {
+        const l = el("circle", { cx: 0, cy: 0, r: 3.4, "class": "lt", fill: c }, g);
+        l.style.animationDelay = delay;
+      });
     }
-    for (let g = 0; g < t.glit; g++) {
-      const q = spot(t, .2, .92);
-      const sc = 0.7 + rnd() * 0.9;
-      const gl = el("path", { d: "M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3Z", "class": "lt",
-        fill: g % 2 ? "#FFFFFF" : "#FFE08A", transform: `translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) scale(${sc.toFixed(2)})` }, litG);
-      gl.style.animationDelay = (rnd() * 2.4).toFixed(2) + "s";
+    for (let q = 0; q < t.glit; q++) {
+      const y = t.a + (t.b - t.a) * (0.2 + 0.72 * rnd());
+      const sc = 0.7 + rnd() * 0.9, delay = (rnd() * 2.4).toFixed(2) + "s", fill = q % 2 ? "#FFFFFF" : "#FFE08A";
+      addDecor(litG2, y, rnd() * 360, 0.9, (g) => {
+        g.setAttribute("data-sc", sc.toFixed(2));
+        const p = el("path", { d: "M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3Z", "class": "lt", fill }, g);
+        p.style.animationDelay = delay;
+      });
     }
   });
+  /* two spiral garlands that wind round the tree */
+  const garlands = [0, 180].map((off) => el("path", {
+    stroke: "#FFF3D0", "stroke-width": 3, fill: "none", "stroke-dasharray": "1 9", "stroke-linecap": "round",
+  }, garG2));
+  const spiral = (off, rot) => {
+    let d = "", pen = false;
+    for (let y = 100; y <= 478; y += 4) {
+      const th = ((y - 100) / 378 * 4.2 * 360 + off + rot) * Math.PI / 180;
+      if (Math.cos(th) > 0.05) {
+        d += (pen ? " L" : " M") + (CX + half(y) * 0.86 * Math.sin(th)).toFixed(1) + " " + y;
+        pen = true;
+      } else pen = false;
+    }
+    return d;
+  };
+  function turnTree(rot) {
+    decor.forEach((o) => {
+      const th = (o.ph + rot) * Math.PI / 180;
+      const z = Math.cos(th);
+      const x = CX + half(o.y) * o.rho * Math.sin(th);
+      const vis = Math.max(0, Math.min(1, (z + 0.1) / 0.35));
+      const sc = (0.7 + 0.3 * Math.max(0, z)) * (o.g.getAttribute("data-sc") || 1);
+      o.g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + o.y.toFixed(1) + ") scale(" + sc.toFixed(2) + ")");
+      o.g.setAttribute("opacity", vis.toFixed(2));
+    });
+    garlands.forEach((p, i) => p.setAttribute("d", spiral(i * 180, rot)));
+  }
 
   const stage = $("#stage");
   BULBS.forEach((b) => {
@@ -1532,10 +1585,12 @@ const ROWS = BULBS.concat([{ id: "stories", label: "Stories", icon: "\u{1F48C}",
         if (!reduced && vel === 0 && t > idleUntil && !hovering) rot += 4 * dt;
       }
       place();
+      turnTree(rot);
     }
     requestAnimationFrame(frame);
   }
   place();
+  turnTree(rot);
   requestAnimationFrame(frame);
 
   stage.addEventListener("pointerdown", (ev) => { down = { x: ev.clientX, moved: false }; lastX = ev.clientX; vel = 0; });
