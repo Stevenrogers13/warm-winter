@@ -40,7 +40,7 @@ public class NeedController {
     }
 
     @PostMapping("/{id}/pledges")
-    public Need pledge(@PathVariable String id, @RequestBody PledgeRequest request) {
+    public Models.PledgeResult pledge(@PathVariable String id, @RequestBody PledgeRequest request) {
         return service.pledge(id, request);
     }
 }

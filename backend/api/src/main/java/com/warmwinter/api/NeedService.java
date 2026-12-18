@@ -24,7 +24,9 @@ import software.amazon.awssdk.services.dynamodb.model.ScanRequest;
 import software.amazon.awssdk.services.dynamodb.model.TransactWriteItem;
 import software.amazon.awssdk.services.dynamodb.model.TransactWriteItemsRequest;
 import software.amazon.awssdk.services.dynamodb.model.TransactionCanceledException;
+import software.amazon.awssdk.services.dynamodb.model.ConditionalCheckFailedException;
 import software.amazon.awssdk.services.dynamodb.model.Update;
+import software.amazon.awssdk.services.dynamodb.model.UpdateItemRequest;
 
 @Service
 public class NeedService {
@@ -37,12 +39,14 @@ public class NeedService {
 
     private final DynamoDbClient db;
     private final AlertService alerts;
+    private final EmailService email;
     private final String needsTable = System.getenv("NEEDS_TABLE");
     private final String pledgesTable = System.getenv("PLEDGES_TABLE");
 
-    public NeedService(DynamoDbClient db, AlertService alerts) {
+    public NeedService(DynamoDbClient db, AlertService alerts, EmailService email) {
         this.db = db;
         this.alerts = alerts;
+        this.email = email;
     }
 
     public Need create(NeedRequest r) {
@@ -134,7 +138,7 @@ public class NeedService {
         return toNeed(response.item());
     }
 
-    public Need pledge(String needId, PledgeRequest r) {
+    public Models.PledgeResult pledge(String needId, PledgeRequest r) {
         String donorName = required(r.donorName(), "donorName");
         String donorType = required(r.donorType(), "donorType").toUpperCase();
         String mode = required(r.mode(), "mode").toUpperCase();
@@ -152,6 +156,10 @@ public class NeedService {
             throw bad("individuals can pledge at most " + INDIVIDUAL_MAX_PER_PLEDGE + " items at once");
         }
         String gift = clean(r.gift(), 60);
+        String donorEmail = EmailService.validOrNull(r.email());
+        if (r.email() != null && !r.email().isBlank() && donorEmail == null) {
+            throw bad("Please enter a valid email address or leave it empty");
+        }
 
         Update decrement = Update.builder()
                 .tableName(needsTable)
@@ -172,6 +180,9 @@ public class NeedService {
         if (gift != null) {
             pledge.put("gift", s(gift));
         }
+        if (donorEmail != null) {
+            pledge.put("donorEmail", s(donorEmail));
+        }
 
         try {
             db.transactWriteItems(TransactWriteItemsRequest.builder()
@@ -186,7 +197,75 @@ public class NeedService {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "Not enough items remaining for this pledge");
         }
-        return get(needId);
+        Need updated = get(needId);
+        if (donorEmail != null) {
+            email.sendPledgeConfirmation(donorEmail, donorName, updated.ngoName(), updated.title(),
+                    quantity, mode, pledge.get("pledgeId").s());
+        }
+        return new Models.PledgeResult(updated, EmailService.ref(pledge.get("pledgeId").s()));
+    }
+
+    /** Pledges that an NGO has not yet marked as received, newest first. */
+    public List<Models.PendingPledge> pendingPledges() {
+        var response = db.scan(ScanRequest.builder()
+                .tableName(pledgesTable)
+                .filterExpression("attribute_not_exists(receivedAt)")
+                .build());
+        Map<String, Need> needs = new HashMap<>();
+        return response.items().stream()
+                .map(i -> {
+                    String needId = i.get("needId").s();
+                    Need need = needs.computeIfAbsent(needId, id -> {
+                        try {
+                            return get(id);
+                        } catch (ResponseStatusException e) {
+                            return null;
+                        }
+                    });
+                    if (need == null) {
+                        return null;
+                    }
+                    return new Models.PendingPledge(needId, i.get("pledgeId").s(), need.ngoName(),
+                            need.title(), i.get("donorName").s(),
+                            Integer.parseInt(i.get("quantity").n()), i.get("mode").s(),
+                            i.containsKey("gift") ? i.get("gift").s() : null,
+                            i.get("createdAt").s(), i.containsKey("donorEmail"));
+                })
+                .filter(x -> x != null)
+                .sorted(Comparator.comparing(Models.PendingPledge::createdAt).reversed())
+                .limit(50)
+                .toList();
+    }
+
+    /** Marks a pledge as received and emails the donor a receipt when they left an address. */
+    public Map<String, Object> markReceived(String needId, String pledgeId) {
+        var existing = db.getItem(GetItemRequest.builder()
+                .tableName(pledgesTable)
+                .key(Map.of("needId", s(needId), "pledgeId", s(pledgeId)))
+                .consistentRead(true)
+                .build());
+        if (!existing.hasItem()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Pledge not found");
+        }
+        try {
+            db.updateItem(UpdateItemRequest.builder()
+                    .tableName(pledgesTable)
+                    .key(Map.of("needId", s(needId), "pledgeId", s(pledgeId)))
+                    .updateExpression("SET receivedAt = :t")
+                    .conditionExpression("attribute_not_exists(receivedAt)")
+                    .expressionAttributeValues(Map.of(":t", s(Instant.now().toString())))
+                    .build());
+        } catch (ConditionalCheckFailedException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Already marked as received");
+        }
+        var i = existing.item();
+        boolean emailed = false;
+        if (i.containsKey("donorEmail")) {
+            Need need = get(needId);
+            emailed = email.sendReceipt(i.get("donorEmail").s(), i.get("donorName").s(), need.ngoName(),
+                    need.title(), Integer.parseInt(i.get("quantity").n()), pledgeId);
+        }
+        return Map.of("received", true, "emailed", emailed);
     }
 
     private static Need toNeed(Map<String, AttributeValue> i) {

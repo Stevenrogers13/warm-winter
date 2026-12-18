@@ -214,6 +214,52 @@ body[data-role="donor"] .layout:has(> aside[data-for="ngo"]), body[data-role="ng
 nav .nav-role button { border:0; box-shadow:none; background:transparent; color:var(--red-dark); min-height:44px; padding:0 16px; font-size:.95rem; }
 nav .nav-role button[aria-checked="true"] { background:var(--red-dark); color:#fff; box-shadow:none; }
 .rolechip { margin-left:auto; font:inherit; font-weight:700; min-height:44px; padding:0 16px; border-radius:999px; border:2px solid var(--red-dark); background:#fff; color:var(--red-dark); cursor:pointer; }
+body[data-role="ngo"] form[data-action="pledge"] select[name="donorType"] { display:none; }
+body[data-role="ngo"] form[data-action="pledge"] input[name="donorName"] { grid-column:1 / -1; }
+.pending { background:#fff; border:1px solid var(--line, #e7dccb); border-radius:16px; padding:14px 16px; margin-bottom:18px; }
+.pending h3 { margin:0 0 4px; font-size:1.05rem; }
+.pending .row { display:flex; gap:10px; align-items:center; justify-content:space-between; padding:10px 0; border-top:1px solid var(--line, #e7dccb); }
+.pending .row:first-of-type { border-top:0; }
+.pending .row small { color:var(--muted); display:block; }
+.pending .row button { flex:none; padding:8px 12px; border-radius:10px; border:0; background:var(--ink); color:#fff; font:inherit; font-weight:600; cursor:pointer; }
+/* pledge ticket */
+.tk-back { position:fixed; inset:0; background:rgba(25,18,12,.72); display:none; align-items:flex-start; justify-content:center; padding:16px; z-index:200; overflow:auto; }
+.tk-back.open { display:flex; }
+.tk-panel { margin:auto; background:#fff5ee; border-radius:28px; padding:26px 22px 24px; width:min(860px,100%); text-align:center; animation:tkin .35s ease-out; }
+@keyframes tkin { from { transform:translateY(14px) scale(.97); opacity:0; } to { transform:none; opacity:1; } }
+.tk-check { width:64px; height:64px; border-radius:50%; background:#2e8b57; margin:0 auto 10px; display:grid; place-items:center; }
+.tk-panel h2 { font-family:"Fraunces",serif; font-size:1.9rem; margin:0 0 4px; }
+.tk-sub { color:var(--muted); margin:0 0 18px; }
+.ticket { display:grid; grid-template-columns:1fr 240px; text-align:left; margin:0 auto; max-width:760px; filter:drop-shadow(0 8px 18px rgba(80,40,20,.18)); }
+.tk-main { background:#fff; border-radius:22px 0 0 22px; border:1px solid var(--line); border-right:0; overflow:hidden; }
+.tk-head { background:#b5231c; color:#fff; padding:12px 18px; font-weight:600; display:flex; justify-content:space-between; }
+.tk-head .stars { color:#f6c445; letter-spacing:3px; }
+.tk-body { padding:16px 20px 18px; }
+.tk-body .tk-lab { color:var(--muted); font-size:.9rem; }
+.tk-item { font-family:"Fraunces",serif; font-size:1.55rem; margin:2px 0 14px; line-height:1.2; }
+.tk-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 18px; }
+.tk-grid .tk-lab { display:block; }
+.tk-grid b { display:block; font-size:1.05rem; }
+.tk-grid small { color:var(--muted); }
+.tk-grid .late { color:#b5231c; }
+.tk-stub { background:#fff1cf; border:1px dashed #e3c675; border-radius:0 22px 22px 0; padding:18px 14px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; }
+.tk-stub svg { width:120px; height:120px; }
+.tk-stub p { margin:0; color:var(--muted); }
+.tk-no { border-top:2px dashed #e3c675; padding-top:8px; width:100%; font-size:.9rem; color:var(--muted); }
+.tk-no code { display:block; font-size:1.05rem; color:var(--ink); letter-spacing:.5px; }
+.tk-note { color:var(--muted); font-size:.9rem; margin:14px 0 0; }
+.tk-actions { display:flex; gap:10px; justify-content:center; margin-top:16px; flex-wrap:wrap; }
+.tk-actions button { font:inherit; font-weight:600; padding:12px 22px; border-radius:999px; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--ink); }
+.tk-actions .wa { background:#b5231c; color:#fff; border-color:#b5231c; }
+@media (max-width:700px) {
+  .ticket { grid-template-columns:1fr; }
+  .tk-main { border-radius:22px 22px 0 0; border-right:1px solid var(--line); border-bottom:0; }
+  .tk-stub { border-radius:0 0 22px 22px; flex-direction:row; flex-wrap:wrap; }
+  .tk-stub svg { width:80px; height:80px; }
+  .tk-panel h2 { font-size:1.5rem; }
+  .tk-grid { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) { .tk-panel { animation:none; } }
 .role-hint { margin:8px 0 0; font-size:.88rem; color:var(--muted); }
 @media (max-width:900px) { .rolebar { justify-self:center; } .rolebar button { padding:0 12px; font-size:.9rem; } }
 
@@ -372,6 +418,11 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
   <section id="tab-needs">
     <div class="layout">
       <div>
+        <div id="pending-box" class="pending" data-for="ngo" hidden>
+          <h3>&#128230; Pledges waiting to be received</h3>
+          <p class="hint">When a donor's items reach you, press the button. If they left an email, they get a receipt.</p>
+          <div id="pending-list"></div>
+        </div>
         <h2 class="section-title">Open needs</h2>
         <p class="section-sub">Pick one and pledge what you can. Individuals can pledge up to 20 items at a time.</p>
         <div class="toolbar">
@@ -613,6 +664,26 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
   </form>
   <p style="margin:8px 0 0;font-size:.85rem">AWS will first send you a confirmation email. Click the link in it. You can unsubscribe from any alert.</p>
 </section>
+<div class="tk-back" id="tk-back" role="dialog" aria-modal="true" aria-label="Pledge ticket">
+  <div class="tk-panel">
+    <div class="tk-check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="tk-title">Thank you</h2>
+    <p class="tk-sub" id="tk-sub">Your pledge is booked. Show this ticket to the NGO.</p>
+    <div class="ticket">
+      <div class="tk-main">
+        <div class="tk-head"><span>&#127873; Winter drive pledge</span><span class="stars">&#9733;&#9733;&#9733;</span></div>
+        <div class="tk-body" id="tk-body"></div>
+      </div>
+      <div class="tk-stub">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#fff" stroke="#f0c75a" stroke-width="2.5" stroke-dasharray="3 6"/><rect x="34" y="52" width="52" height="42" rx="6" fill="#c0281f"/><rect x="29" y="44" width="62" height="14" rx="5" fill="#d53a2e"/><rect x="55" y="44" width="10" height="50" fill="#f2b632"/><path d="M60 44c-14-14-26-2-16 3zM60 44c14-14 26-2 16 3z" fill="#f6c445"/><circle cx="50" cy="72" r="2.2" fill="#2b2118"/><circle cx="70" cy="72" r="2.2" fill="#2b2118"/><path d="M54 79q6 5 12 0" stroke="#2b2118" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        <p>You made a winter warmer</p>
+        <div class="tk-no">Ticket no.<code id="tk-no">WW-00000000</code></div>
+      </div>
+    </div>
+    <p class="tk-note" id="tk-note"></p>
+    <div class="tk-actions"><button type="button" class="wa" id="tk-share">Share on WhatsApp</button><button type="button" id="tk-done">Done</button></div>
+  </div>
+</div>
 <footer>No money is handled here. Donors pledge or offer items and the NGO arranges pickup or delivery.<br>Built for AWS Winter Hacks 2026.</footer>
 <div id="toast"></div>
 
@@ -839,17 +910,18 @@ function needCard(n, wish, opts = {}) {
     ${due ? `<div><span class="chip ${due.urgent ? "urgent" : ""}">&#128197; ${esc(due.text)}</span></div>` : ""}
     <div class="bar"><div style="width:${pct}%"></div></div>
     <div class="muted">${status}</div>
-    <p class="role-hint" data-for="ngo">You are in NGO view. Switch to "I want to help" to pledge.</p>
-    <form class="inline" data-for="donor" data-action="pledge" data-id="${esc(n.id)}" ${wish ? 'data-wish="1"' : ""}>
+    <p class="role-hint" data-for="ngo">Pledging as an NGO? You can support another NGO's need here.</p>
+    <form class="inline" data-action="pledge" data-id="${esc(n.id)}" ${wish ? 'data-wish="1"' : ""}>
       ${hidden}
       ${gifts}
       <div class="row2">
-        <input name="donorName" placeholder="Your name" required>
+        <input name="donorName" placeholder="Your name or NGO name" required>
         <select name="donorType">
           <option value="INDIVIDUAL">Individual</option>
           <option value="BUSINESS">Business</option>
         </select>
       </div>
+      <input name="email" type="email" maxlength="120" placeholder="Email for a confirmation and receipt (optional)" autocomplete="email">
       <div class="row2">
         ${qtyField}
         <select name="mode">
@@ -957,6 +1029,62 @@ function renderStories() {
     : '<div class="loading">No stories yet. When a need is fully met, its NGO can share one here.</div>';
   if ($("#cnt-stories")) $("#cnt-stories").textContent = `${stories.length} thank-you ${stories.length === 1 ? "story" : "stories"}`;
 }
+
+function showTicket(info) {
+  const due = info.neededBy ? dueInfo(info.neededBy) : null;
+  const dayLabel = info.neededBy ? new Date(info.neededBy + "T00:00:00").toLocaleDateString([], { day: "numeric", month: "short" }) : "";
+  const left = due ? due.text.split("\u00B7")[1] : "";
+  $("#tk-title").textContent = `Thank you, ${info.donor}`;
+  $("#tk-sub").textContent = info.fulfilled ? "You completed this need! Show this ticket to the NGO." : "Your pledge is booked. Show this ticket to the NGO.";
+  $("#tk-no").textContent = info.ref;
+  $("#tk-body").innerHTML = `
+    <div class="tk-lab">${info.gift ? "Gift you will give" : "Pledged item"}</div>
+    <div class="tk-item">${esc(info.gift || info.title)}</div>
+    <div class="tk-grid">
+      <div><span class="tk-lab">Donor</span><b>${esc(info.donor)}</b></div>
+      <div><span class="tk-lab">Quantity</span><b>${info.qty} \u00B7 ${info.mode === "DELIVERY" ? "I will deliver" : "NGO picks up"}</b></div>
+      <div><span class="tk-lab">${info.mode === "DELIVERY" ? "Deliver to" : "Pickup by"} NGO</span><b>${esc(info.ngo)}</b><small>${esc(info.area)}</small></div>
+      ${info.neededBy ? `<div><span class="tk-lab">Needed by</span><b>${esc(dayLabel)}</b>${left ? `<small class="${due.urgent ? "late" : ""}">${esc(left.trim())}</small>` : ""}</div>` : ""}
+    </div>`;
+  $("#tk-note").textContent = info.email ? "A confirmation was sent to your email. You will get a receipt when the NGO receives your items." : "Tip: add your email next time to get a confirmation and a receipt.";
+  $("#tk-share").dataset.text = `I pledged ${info.qty} x ${info.gift || info.title} to ${info.ngo} in ${info.area} on Warm Winter. Ticket ${info.ref}`;
+  $("#tk-back").classList.add("open");
+  $("#tk-back").scrollTop = 0; $("#tk-done").focus({ preventScroll: true });
+}
+$("#tk-done").addEventListener("click", () => $("#tk-back").classList.remove("open"));
+$("#tk-back").addEventListener("click", (e) => { if (e.target.id === "tk-back") $("#tk-back").classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("#tk-back").classList.remove("open"); });
+$("#tk-share").addEventListener("click", (e) => window.open(shareLink(e.currentTarget.dataset.text), "_blank", "noopener"));
+
+async function loadPending() {
+  const box = $("#pending-box");
+  try {
+    const list = await call("/pledges/pending");
+    box.hidden = list.length === 0;
+    $("#pending-list").innerHTML = list.map((p) => `
+      <div class="row">
+        <div><b>${esc(p.donorName)}</b> pledged ${p.quantity} \u00D7 ${esc(p.title)} to ${esc(p.ngoName)}
+          <small>${p.mode === "DELIVERY" ? "Will deliver" : "NGO picks up"}${p.hasEmail ? " \u00B7 receipt will be emailed" : ""}</small></div>
+        <button data-received="${esc(p.needId)}|${esc(p.pledgeId)}">Mark received</button>
+      </div>`).join("");
+  } catch (e) {
+    box.hidden = true;
+  }
+}
+
+document.addEventListener("click", async (ev) => {
+  const btn = ev.target.closest("[data-received]");
+  if (!btn) return;
+  const [needId, pledgeId] = btn.dataset.received.split("|");
+  btn.disabled = true;
+  try {
+    const r = await call(`/pledges/${needId}/${pledgeId}/received`, "POST");
+    toast(r.emailed ? "Marked as received. A receipt was emailed to the donor." : "Marked as received. Thank you!");
+  } catch (e) {
+    toast(e.message);
+  }
+  loadPending();
+});
 
 async function loadStories() {
   try {
@@ -1222,6 +1350,7 @@ async function refreshAll() {
     state.offers = offers;
     renderAll();
     loadStories();
+    loadPending();
   } catch (e) {
     const msg = `<div class="loading">${esc(e.message)}</div>`;
     $("#needs-list").innerHTML = msg;
@@ -1371,11 +1500,17 @@ document.addEventListener("submit", async (ev) => {
     if (action === "pledge") {
       const gift = (d.giftOwn || "").trim() || d.giftChoice || "";
       if (form.dataset.wish && !gift) throw new Error("Please choose a gift or type your own idea.");
-      const need = await call(`/needs/${form.dataset.id}/pledges`, "POST", {
-        donorName: d.donorName, donorType: d.donorType, quantity: Number(d.quantity),
-        mode: d.mode, gift: gift || null,
+      const res = await call(`/needs/${form.dataset.id}/pledges`, "POST", {
+        donorName: d.donorName, donorType: document.body.dataset.role === "ngo" ? "BUSINESS" : d.donorType, quantity: Number(d.quantity),
+        mode: d.mode, gift: gift || null, email: (d.email || "").trim() || null,
       }, "Please check your details (individuals can pledge up to 20 items).");
-      toast(need.status === "FULFILLED" ? "\u{1F389} Fully covered! Thank you!" : "Thank you! Your pledge is recorded.");
+      const need = res.need;
+      showTicket({
+        donor: d.donorName.trim(), title: need.title, gift, qty: d.quantity ? Number(d.quantity) : 1, mode: d.mode,
+        ngo: need.ngoName, area: need.area, neededBy: need.neededBy || null,
+        ref: res.ref, email: !!(d.email || "").trim(), fulfilled: need.status === "FULFILLED",
+      });
+      loadPending();
       featuredWish = null;
     } else if (action === "claim") {
       await call(`/listings/${form.dataset.id}/claim`, "POST", { ngoName: d.ngoName });
@@ -1390,7 +1525,7 @@ document.addEventListener("submit", async (ev) => {
       if (food && !form.elements.sealed.checked) throw new Error("Only sealed, packaged food can be offered. Please tick the box.");
       if (food && !d.expiryDate) throw new Error("Please add the food's expiry date.");
       await call("/offers", "POST", {
-        donorName: d.donorName, donorType: d.donorType, item: d.item, category: d.category,
+        donorName: d.donorName, donorType: document.body.dataset.role === "ngo" ? "BUSINESS" : d.donorType, item: d.item, category: d.category,
         quantity: Number(d.quantity), area: d.area,
         itemCondition: food ? "SEALED_PACKED" : d.itemCondition,
         expiryDate: food ? d.expiryDate : null,

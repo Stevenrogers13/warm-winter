@@ -2,6 +2,12 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: Warm Winter API
 
+Parameters:
+  SenderEmail:
+    Type: String
+    Default: ""
+    Description: Verified SES address that sends pledge confirmations and receipts
+
 Globals:
   Function:
     Timeout: 30
@@ -18,6 +24,7 @@ Globals:
         OFFERS_TABLE: !Ref OffersTable
         ALERTS_TOPIC: !Ref AlertsTopic
         STORIES_TABLE: !Ref StoriesTable
+        SENDER_EMAIL: !Ref SenderEmail
 
   Api:
     MethodSettings:
@@ -116,6 +123,11 @@ Resources:
                 - sns:Publish
                 - sns:Subscribe
               Resource: !Ref AlertsTopic
+        - Statement:
+            - Effect: Allow
+              Action:
+                - ses:SendEmail
+              Resource: "*"
       Events:
         Proxy:
           Type: Api

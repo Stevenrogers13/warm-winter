@@ -19,7 +19,15 @@ public final class Models {
                               List<String> suggestions, String topGift) {
     }
 
+    public record PendingPledge(String needId, String pledgeId, String ngoName, String title,
+                                String donorName, int quantity, String mode, String gift,
+                                String createdAt, boolean hasEmail) {
+    }
+
+    public record PledgeResult(Need need, String ref) {
+    }
+
     public record PledgeRequest(String donorName, String donorType, Integer quantity,
-                                String mode, String gift) {
+                                String mode, String gift, String email) {
     }
 }
