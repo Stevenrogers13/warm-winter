@@ -120,6 +120,105 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .share:hover { border-color:#25d366; color:#128c7e; }
 .featured-box { margin-bottom:18px; padding:16px; background:#fff6d6; border:2px dashed var(--gold); border-radius:18px; }
 .featured-box h3 { margin:0 0 10px; }
+/* ---------- tree home ---------- */
+.hero { padding:30px 16px 90px; }
+.hero h1 { margin:0 0 8px; }
+.hero p.lead { margin:0 auto 14px; }
+.tap-banner { display:inline-flex; align-items:center; gap:10px; margin:4px auto 20px; padding:12px 24px; border-radius:999px; background:#fff3d0; color:#7a1d14; font-weight:700; font-size:clamp(1.1rem,3.4vw,1.4rem); animation:bannerglow 2.4s ease-in-out infinite; }
+.tap-banner .hand { display:inline-block; animation:hand 1.2s ease-in-out infinite; }
+@keyframes hand { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+@keyframes bannerglow { 0%,100% { box-shadow:0 0 0 3px var(--gold),0 0 14px rgba(245,197,66,.5); } 50% { box-shadow:0 0 0 3px var(--gold),0 0 36px rgba(245,197,66,.95); } }
+.home-grid { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:26px; align-items:center; text-align:left; max-width:1080px; margin:0 auto; }
+.stage-wrap { justify-self:center; width:min(100%,480px); }
+.stage { position:relative; width:100%; aspect-ratio:460/580; container-type:inline-size; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.stage > svg { width:100%; height:100%; display:block; overflow:visible; }
+.ornament { position:absolute; translate:-50% 0; transform-origin:50% 0; display:flex; flex-direction:column; align-items:center; background:none; border:0; padding:0; cursor:pointer; color:#fff; font:inherit; animation:sway var(--dur,4s) ease-in-out var(--del,0s) infinite alternate; -webkit-tap-highlight-color:transparent; }
+.ornament:hover, .ornament:focus-visible { animation-play-state:paused; outline:none; }
+@keyframes sway { from { rotate:-2.5deg; } to { rotate:2.5deg; } }
+.string { width:2px; height:3cqw; background:#ffe9a8; }
+.bulb { position:relative; display:grid; place-items:center; width:14.5cqw; height:14.5cqw; min-width:48px; min-height:48px; border-radius:50%; font-size:max(22px,6.6cqw);
+  background:radial-gradient(circle at 30% 26%, rgba(255,255,255,.85) 0 7%, transparent 8%), var(--c);
+  box-shadow:inset -.8cqw -1.2cqw 0 rgba(0,0,0,.16), 0 .8cqw 1.6cqw rgba(0,0,0,.28), 0 0 0 0 rgba(255,224,138,0);
+  animation:glow 2.6s ease-in-out var(--del2,0s) infinite; transition:transform .2s; }
+.bulb::before { content:""; position:absolute; top:-1.6cqw; left:50%; translate:-50% 0; width:4cqw; height:2.4cqw; background:var(--gold); border-radius:3px 3px 1px 1px; }
+@keyframes glow { 0%,100% { box-shadow:inset -.8cqw -1.2cqw 0 rgba(0,0,0,.16), 0 .8cqw 1.6cqw rgba(0,0,0,.28), 0 0 0 0 rgba(255,224,138,0); } 50% { box-shadow:inset -.8cqw -1.2cqw 0 rgba(0,0,0,.16), 0 .8cqw 1.6cqw rgba(0,0,0,.28), 0 0 3.4cqw .7cqw rgba(255,224,138,.95); } }
+.ornament:hover .bulb, .ornament:focus-visible .bulb { transform:scale(1.12); }
+.ornament:focus-visible .lab, .topper:focus-visible .lab { outline:3px solid #fff; }
+.lab { margin-top:1cqw; padding:.5em .9em; border-radius:999px; background:rgba(255,243,208,.97); color:#7a1d14; font-size:clamp(14px,3.5cqw,18px); font-weight:700; white-space:nowrap; line-height:1.1; box-shadow:0 2px 6px rgba(0,0,0,.2); }
+.topper { position:absolute; left:50%; top:7.6%; translate:-50% -50%; width:16cqw; height:16cqw; min-width:56px; min-height:56px; background:none; border:0; padding:0; cursor:pointer; z-index:30; -webkit-tap-highlight-color:transparent; }
+.topper svg { width:100%; height:100%; display:block; filter:drop-shadow(0 0 1.6cqw rgba(255,224,138,.95)); animation:tw 2.2s ease-in-out infinite; }
+.topper .lab { position:absolute; left:calc(100% + .5cqw); top:50%; translate:0 -50%; margin:0; }
+@keyframes tw { 0%,100% { opacity:.85; transform:scale(.93); } 50% { opacity:1; transform:scale(1.1); } }
+.lt { animation:tw 2.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
+.turn { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:6px; font-size:.95rem; }
+.turn button { width:48px; height:48px; border-radius:50%; border:2px solid rgba(255,255,255,.75); background:rgba(255,255,255,.14); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
+.turn button:hover, .turn button:focus-visible { background:rgba(255,255,255,.3); outline:none; }
+.h-card { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:20px; backdrop-filter:blur(4px); }
+.h-overall { display:flex; align-items:center; gap:18px; padding:14px 18px; }
+.h-ring { width:92px; height:92px; flex:none; position:relative; }
+.h-ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+.h-ring .track { stroke:rgba(255,255,255,.25); }
+.h-ring .prog { stroke:var(--gold); stroke-linecap:round; transition:stroke-dashoffset 1.4s ease; }
+.h-ring .pct { position:absolute; inset:0; display:grid; place-items:center; font-family:Fraunces,Georgia,serif; font-size:1.3rem; font-weight:700; }
+.h-tot { display:flex; gap:26px; flex-wrap:wrap; }
+.h-tot .n { font-family:Fraunces,Georgia,serif; font-size:2rem; font-weight:700; line-height:1; }
+.h-tot .t { font-size:.95rem; margin-top:4px; }
+.h-rows { margin-top:12px; padding:8px; display:grid; gap:4px; }
+.hrow { display:grid; grid-template-columns:34px minmax(0,1fr) 20px; gap:12px; align-items:center; text-align:left; width:100%; min-height:60px; padding:10px 12px; border-radius:14px; border:1px solid transparent; background:none; color:#fff; font:inherit; cursor:pointer; }
+.hrow:hover, .hrow:focus-visible { background:rgba(255,255,255,.14); border-color:rgba(245,197,66,.85); outline:none; }
+.hrow .ic { font-size:1.6rem; text-align:center; }
+.hrow b { display:block; font-size:1.08rem; }
+.hrow small { display:block; font-size:.95rem; opacity:.95; }
+.hrow .cnt { color:var(--gold); font-weight:600; opacity:1; }
+.hrow .go { font-size:1.5rem; opacity:.9; }
+.h-bar { height:6px; border-radius:3px; background:rgba(255,255,255,.25); margin-top:6px; overflow:hidden; }
+.h-bar i { display:block; height:100%; width:0; background:var(--gold); transition:width 1.2s ease; }
+#textsize { position:fixed; left:12px; bottom:12px; width:48px; height:48px; border-radius:50%; border:2px solid #fff; background:var(--ink); color:#fff; font:inherit; font-weight:700; cursor:pointer; z-index:30; box-shadow:0 4px 14px rgba(0,0,0,.3); }
+nav button { font-size:1rem; padding:12px 18px; }
+@media (max-width:880px) { .home-grid { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) {
+  .ornament, .bulb, .topper svg, .tap-banner, .tap-banner .hand, .lt { animation:none !important; }
+  .h-bar i, .h-ring .prog { transition:none; }
+}
+
+/* ---------- secret santa picker ---------- */
+.icon.av { background:none; width:52px; height:52px; padding:0; }
+.icon.av svg { width:52px; height:52px; display:block; }
+.santa-cta { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:6px 0 18px; }
+.santa-btn { font:inherit; font-weight:700; font-size:1.1rem; padding:15px 28px; border:3px solid var(--gold); border-radius:999px; cursor:pointer; color:#fff;
+  background:linear-gradient(135deg,#d6382e,#b3261e 55%,#e67e22); box-shadow:0 8px 22px rgba(179,38,30,.35); animation:bounce 2.6s ease-in-out infinite; }
+.santa-btn:hover { animation-play-state:paused; transform:translateY(-3px) scale(1.04); }
+.santa-btn:active { transform:scale(.96); }
+.santa-btn:disabled { opacity:.8; cursor:wait; animation:none; }
+@keyframes bounce { 0%,55%,100% { transform:translateY(0); } 65% { transform:translateY(-10px); } 75% { transform:translateY(0); } 83% { transform:translateY(-5px); } 91% { transform:translateY(0); } }
+.reveal { position:relative; width:220px; height:210px; margin:0 auto 4px; cursor:pointer; }
+.reveal > * { position:absolute; left:0; top:0; }
+.reveal .r-avatar { left:55px; top:118px; width:110px; height:110px; opacity:0; transform:translateY(0) scale(.5); transition:transform .7s cubic-bezier(.34,1.56,.64,1), opacity .25s; z-index:1; }
+.reveal .r-avatar svg { width:110px; height:110px; display:block; }
+.reveal .r-body, .reveal .r-lid { width:220px; height:210px; }
+.reveal .r-body { z-index:2; }
+.reveal .r-lid { z-index:3; transform-origin:110px 100px; transition:transform .6s ease-in, opacity .6s; }
+.reveal.shake .r-body, .reveal.shake .r-lid { animation:wobble .26s ease-in-out infinite; }
+.reveal.shake { animation:boxglow .5s ease-in-out infinite alternate; }
+@keyframes boxglow { from { filter:drop-shadow(0 0 5px rgba(245,197,66,.5)); } to { filter:drop-shadow(0 0 24px rgba(245,197,66,1)); } }
+@keyframes wobble { 0%,100% { transform:rotate(-4deg); } 50% { transform:rotate(4deg); } }
+.reveal.open .r-avatar { opacity:1; transform:translateY(-95px) scale(1); }
+.reveal.open .r-lid { transform:translate(46px,-90px) rotate(28deg); opacity:0; }
+.spark { left:104px; top:92px; z-index:4; opacity:0; color:#e0a800; font-size:1.3rem; }
+.reveal.open .spark { animation:burst .9s ease-out forwards; }
+@keyframes burst { 0% { opacity:1; transform:translate(0,0) scale(.3) rotate(0); } 100% { opacity:0; transform:translate(var(--dx),var(--dy)) scale(var(--s,1.2)) rotate(var(--r,0deg)); } }
+.landed-wrap .card { animation:popin .55s cubic-bezier(.2,1.6,.4,1); }
+@keyframes popin { 0% { transform:scale(.8) rotate(-4deg); opacity:0; } 60% { transform:scale(1.04) rotate(1.5deg); opacity:1; } 100% { transform:none; } }
+#wish-featured { scroll-margin-top:96px; }
+.landed-wrap { animation:fadeUp .5s ease-out; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+.landed { text-align:center; color:var(--red-dark); font-size:.95rem; margin:0 0 10px; }
+.featured-box.closed .landed-wrap { display:none; }
+.featured-box .again { margin:12px 0 0; display:flex; gap:16px; flex-wrap:wrap; }
+@media (prefers-reduced-motion:reduce) {
+  .santa-btn { animation:none; }
+  .reveal, .reveal *, .landed-wrap, .landed-wrap .card { transition:none !important; animation:none !important; }
+}
 .linkbtn { font:inherit; background:none; border:none; color:var(--red); cursor:pointer; text-decoration:underline; padding:0; }
 .card.offer { border-top-color:var(--green); }
 .badge { display:inline-block; font-size:.72rem; font-weight:600; background:#e3f3ea; color:var(--green); padding:2px 10px; border-radius:999px; margin-left:6px; }
@@ -141,21 +240,40 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
 </head>
 <body>
 
-<header class="hero">
+<header class="hero" id="home">
   <div class="hero-inner">
     <span class="eyebrow">&#10052; Community winter drive</span>
     <h1>Keep every neighbour warm this winter</h1>
-    <p class="lead">NGOs post what they need. Donors and bakeries step in. Every pledge and every claim is counted exactly once, so nothing gets double-booked.</p>
-    <div class="cta">
-      <button class="btn solid" data-go="needs">Browse needs</button>
-      <button class="btn" data-go="wheel">&#127905; Spin the wheel</button>
-    </div>
-    <div class="stats">
-      <div class="stat"><b id="stat-needs">–</b><span>open needs</span></div>
-      <div class="stat"><b id="stat-items">–</b><span>items still needed</span></div>
-      <div class="stat"><b id="stat-boxes">–</b><span>bakery boxes today</span></div>
-      <div class="stat"><b id="stat-wishes">–</b><span>wishes waiting</span></div>
-      <div class="stat"><b id="stat-offers">–</b><span>free offers</span></div>
+    <p class="lead">NGOs ask, neighbours give. Every pledge is counted exactly once.</p>
+    <p class="tap-banner"><span class="hand" aria-hidden="true">&#128070;</span> Tap a glowing bulb to start</p>
+    <div class="home-grid">
+      <div class="stage-wrap">
+        <div class="stage" id="stage">
+          <svg id="tree-svg" viewBox="0 0 460 580" role="img" aria-label="A Christmas tree with four hanging bulbs and a star on top"></svg>
+          <button class="topper" id="topper" aria-label="Surprise me: spin the wheel">
+            <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 61,36 93,37 67,57 76,88 50,70 24,88 33,57 7,37 39,36" fill="#F5C542" stroke="#FFE9A8" stroke-width="5" stroke-linejoin="round"/></svg>
+            <span class="lab">Surprise me</span>
+          </button>
+        </div>
+        <div class="turn">
+          <button id="turn-left" aria-label="Turn the tree left" title="Turn left">&#8249;</button>
+          <span>Drag the tree to turn it</span>
+          <button id="turn-right" aria-label="Turn the tree right" title="Turn right">&#8250;</button>
+        </div>
+      </div>
+      <div class="home-info">
+        <div class="h-card h-overall">
+          <div class="h-ring">
+            <svg viewBox="0 0 104 104" aria-hidden="true"><circle class="track" cx="52" cy="52" r="46" fill="none" stroke-width="10"/><circle class="prog" id="prog" cx="52" cy="52" r="46" fill="none" stroke-width="10" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
+            <div class="pct" id="pct">0%</div>
+          </div>
+          <div class="h-tot">
+            <div><div class="n" id="pledgedN">0</div><div class="t">items pledged</div></div>
+            <div><div class="n" id="leftN">0</div><div class="t">still needed</div></div>
+          </div>
+        </div>
+        <div class="h-card h-rows" id="h-rows"></div>
+      </div>
     </div>
   </div>
 </header>
@@ -166,7 +284,8 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
   <div><span class="n">&#127881;</span><h3>3. Need fulfilled</h3><p>At zero, the need leaves the list. Bakery boxes go to the first NGO to claim.</p></div>
 </div>
 
-<nav id="tabs">
+<nav id="tabs" hidden>
+  <button data-tab="home">&#127876; Home</button>
   <button data-tab="needs">&#129507; Needs</button>
   <button data-tab="bakery">&#129360; Bakery</button>
   <button data-tab="offers">&#129309; Offers</button>
@@ -337,9 +456,9 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
         <h2 class="section-title">Santa's Wishlist</h2>
         <p class="section-sub">One gift can make a winter. Pick a wish and it is yours to fulfil.</p>
         <div class="note">Wishes are anonymous: only the gift and an age group are shown, never a child's name.</div>
-        <div class="toolbar">
-          <button class="btn solid" id="pick-child" style="border-color:var(--red);background:var(--red);color:#fff">&#127922; Pick a child for me</button>
-          <span class="muted">Not sure whom to choose? We will pick a wish for you.</span>
+        <div class="santa-cta">
+          <button class="santa-btn" id="pick-child">&#127877; Be Someone's Secret Santa</button>
+          <span class="muted">Not sure whom to choose? A gift box will pick a wish for you.</span>
         </div>
         <div id="wish-featured"></div>
         <div id="wishes-list" class="grid"></div>
@@ -378,6 +497,7 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
   </section>
 </main>
 
+<button id="textsize" aria-label="Make the text bigger" title="Text size">A+</button>
 <footer>No money is handled here. Donors pledge or offer items and the NGO arranges pickup or delivery.<br>Built for AWS Winter Hacks 2026.</footer>
 <div id="toast"></div>
 
@@ -455,7 +575,99 @@ function shareButton(text) {
   return `<div class="actions"><button type="button" class="share" data-share="${esc(text)}">Share on WhatsApp</button></div>`;
 }
 
-function needCard(n, wish) {
+/* ---------- secret santa helpers ---------- */
+function hashId(id) {
+  let h = 5381;
+  for (const ch of String(id)) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0;
+  h ^= h >>> 16; h = Math.imul(h, 0x85ebca6b) >>> 0;
+  h ^= h >>> 13; h = Math.imul(h, 0xc2b2ae35) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
+}
+
+function starMap() {
+  const ids = state.needs.filter((n) => n.category === "WISH").map((n) => n.id).sort();
+  const used = new Set();
+  const map = {};
+  for (const id of ids) {
+    let num = 100 + (hashId(id) % 900);
+    while (used.has(num)) num = 100 + ((num - 99) % 900);
+    used.add(num);
+    map[id] = num;
+  }
+  return map;
+}
+
+function starOf(id) {
+  const map = starMap();
+  return map[id] !== undefined ? map[id] : 100 + (hashId(id) % 900);
+}
+
+const AVATARS = [
+  { skin: "#f1c27d", hair: "#5a3825", hat: "#c0392b", scarf: "#2f6f4e", coat: "#3b5b92" },
+  { skin: "#8d5524", hair: "#1b1b1b", hat: "#2f6f4e", scarf: "#c0392b", coat: "#3b5b92" },
+  { skin: "#e0ac69", hair: "#2b2118", hat: "#3b82c4", scarf: "#f4c542", coat: "#b3261e" },
+  { skin: "#ffdbac", hair: "#c97b2a", hat: "#e67e22", scarf: "#7f1d1d", coat: "#2f6f4e" },
+];
+
+function avatarSvg(id) {
+  const a = AVATARS[hashId(id) % AVATARS.length];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M14 100 Q14 72 50 72 Q86 72 86 100 Z" fill="${a.coat}"/>
+    <path d="M32 73 Q50 86 68 73 L68 83 Q50 96 32 83 Z" fill="${a.scarf}"/>
+    <circle cx="50" cy="47" r="25" fill="${a.hair}"/>
+    <circle cx="28" cy="54" r="6" fill="${a.hair}"/><circle cx="72" cy="54" r="6" fill="${a.hair}"/>
+    <circle cx="50" cy="49" r="22" fill="${a.skin}"/>
+    <path d="M25 45 Q25 17 50 17 Q75 17 75 45 Z" fill="${a.hat}"/>
+    <rect x="23" y="40" width="54" height="10" rx="5" fill="${a.hat}" stroke="rgba(0,0,0,.18)" stroke-width="1"/>
+    <circle cx="50" cy="15" r="6" fill="#fff"/>
+    <circle cx="41" cy="57" r="2.6" fill="#2b2118"/><circle cx="59" cy="57" r="2.6" fill="#2b2118"/>
+    <circle cx="36" cy="63" r="4" fill="#ff8a8a" opacity=".45"/><circle cx="64" cy="63" r="4" fill="#ff8a8a" opacity=".45"/>
+    <path d="M43 64 Q50 71 57 64" fill="none" stroke="#2b2118" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function giftBoxSvg() {
+  return `<svg class="r-body" viewBox="0 0 220 210" aria-hidden="true">
+      <ellipse cx="110" cy="203" rx="82" ry="6" fill="rgba(90,40,20,.15)"/>
+      <rect x="30" y="112" width="160" height="88" rx="8" fill="#b3261e"/>
+      <rect x="100" y="112" width="20" height="88" fill="#f4c542"/>
+    </svg>
+    <svg class="r-lid" viewBox="0 0 220 210" aria-hidden="true">
+      <rect x="22" y="88" width="176" height="30" rx="8" fill="#cc3a30"/>
+      <rect x="100" y="88" width="20" height="30" fill="#f4c542"/>
+      <ellipse cx="90" cy="80" rx="20" ry="11" transform="rotate(-20 90 80)" fill="#f4c542"/>
+      <ellipse cx="130" cy="80" rx="20" ry="11" transform="rotate(20 130 80)" fill="#f4c542"/>
+      <circle cx="110" cy="84" r="8" fill="#e0a800"/>
+    </svg>`;
+}
+
+function sparksHtml() {
+  let h = "";
+  for (let i = 0; i < 14; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 90 + Math.random() * 80;
+    h += `<span class="spark" style="--dx:${Math.round(Math.cos(ang) * dist)}px;--dy:${Math.round(Math.sin(ang) * dist * 0.8 - 30)}px;--s:${(0.7 + Math.random() * 0.9).toFixed(2)};--r:${Math.round(Math.random() * 180 - 90)}deg;font-size:${Math.round(14 + Math.random() * 14)}px;animation-delay:${(Math.random() * 0.2).toFixed(2)}s">${Math.random() > 0.35 ? "\u2605" : "\u2726"}</span>`;
+  }
+  return h;
+}
+
+/* weighted pick: wishes with the nearest deadline are more likely */
+function pickWish(wishes, avoidId) {
+  let pool = wishes.length > 1 ? wishes.filter((n) => n.id !== avoidId) : wishes;
+  const weights = pool.map((n) => {
+    if (!n.neededBy) return 1;
+    const days = Math.max(0, Math.min(30, Math.floor((new Date(n.neededBy + "T23:59:59") - Date.now()) / 86400000)));
+    return 1 + ((30 - days) / 30) * 4;
+  });
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < pool.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return pool[i];
+  }
+  return pool[pool.length - 1];
+}
+
+function needCard(n, wish, opts = {}) {
   const pct = Math.round((n.qtyNeeded - n.qtyRemaining) * 100 / n.qtyNeeded);
   const cls = wish ? "wish" : n.category === "FOOD" ? "food" : "";
   const qtyField = wish ? "" : '<input name="quantity" type="number" min="1" value="1" required>';
@@ -473,13 +685,19 @@ function needCard(n, wish) {
       ${n.topGift ? '<p class="legend">\u2605 = most wished for</p>' : ""}
       <input name="giftOwn" placeholder="${suggestions.length ? "Or your own idea" : "What would you like to gift?"}">`;
   }
+  const star = wish && n.title.startsWith("Wish for ages ");
+  const heading = star ? `Little Star #${starOf(n.id)}` : n.title;
+  const sub = star ? `Ages ${esc(n.title.slice(14))} &middot; ${esc(n.ngoName)} &middot; ${esc(n.area)}` : `${esc(n.ngoName)} &middot; ${esc(n.area)}`;
+  const iconHtml = opts.noIcon ? "" : star
+    ? `<div class="icon av">${avatarSvg(n.id)}</div>`
+    : `<div class="icon">${ICONS[n.category] || ICONS.OTHER}</div>`;
   const shareText = wish
     ? `${n.title} (anonymous winter wish in ${n.area}). Can you gift it? Warm Winter`
     : `${n.ngoName} needs ${n.qtyRemaining} x ${n.title} in ${n.area}. You can help on Warm Winter.`;
   return `<div class="card ${cls}">
     <div class="card-head">
-      <div class="icon">${ICONS[n.category] || ICONS.OTHER}</div>
-      <div><h3>${esc(n.title)}</h3><div class="muted">${esc(n.ngoName)} &middot; ${esc(n.area)}</div></div>
+      ${iconHtml}
+      <div><h3>${esc(heading)}</h3><div class="muted">${sub}</div></div>
     </div>
     ${n.interests ? `<p class="interests">\u2728 ${esc(n.interests)}</p>` : ""}
     ${n.description ? `<p>${esc(n.description)}</p>` : ""}
@@ -575,14 +793,39 @@ function loadingState() {
   return '<div class="loading">&#10052; Loading&hellip; the first load can take a few seconds while the server wakes up.</div>';
 }
 
+let homeShown = false;
+
+function countUp(node, to, suffix) {
+  if (homeShown || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    node.textContent = to + (suffix || "");
+    return;
+  }
+  const t0 = performance.now();
+  const step = (ts) => {
+    const p = Math.min((ts - t0) / 1000, 1);
+    node.textContent = Math.round(to * p) + (suffix || "");
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 function renderStats() {
   const open = state.needs.filter((n) => n.category !== "WISH");
   const wishes = state.needs.filter((n) => n.category === "WISH");
-  $("#stat-needs").textContent = open.length;
-  $("#stat-items").textContent = open.reduce((sum, n) => sum + n.qtyRemaining, 0);
-  $("#stat-boxes").textContent = state.listings.length;
-  $("#stat-wishes").textContent = wishes.length;
-  $("#stat-offers").textContent = state.offers.length;
+  const asked = open.reduce((sum, n) => sum + n.qtyNeeded, 0);
+  const left = open.reduce((sum, n) => sum + n.qtyRemaining, 0);
+  const pledged = asked - left;
+  const pct = asked ? Math.round(pledged * 100 / asked) : 0;
+  $("#prog").style.strokeDashoffset = 289 * (1 - (asked ? pledged / asked : 0));
+  countUp($("#pledgedN"), pledged);
+  countUp($("#leftN"), left);
+  countUp($("#pct"), pct, "%");
+  $("#cnt-needs").textContent = `${open.length} open \u00B7 ${left} ${left === 1 ? "item" : "items"} still needed`;
+  $("#cnt-bakery").textContent = `${state.listings.length} ${state.listings.length === 1 ? "box" : "boxes"} ready to claim`;
+  $("#cnt-offers").textContent = `${state.offers.length} free ${state.offers.length === 1 ? "offer" : "offers"}`;
+  $("#cnt-wishes").textContent = `${wishes.length} ${wishes.length === 1 ? "wish" : "wishes"} waiting`;
+  $("#bar-needs").style.width = pct + "%";
+  homeShown = true;
 }
 
 function populateAreas() {
@@ -608,13 +851,24 @@ function renderNeeds() {
         : "Nothing matches these filters right now.");
 }
 
-function renderWishes() {
+function renderWishes(animate) {
   const wishes = state.needs.filter((n) => n.category === "WISH").sort(byUrgency);
   const picked = wishes.find((n) => n.id === featuredWish);
   const rest = picked ? wishes.filter((n) => n.id !== picked.id) : wishes;
   $("#wish-featured").innerHTML = picked
-    ? `<div class="featured-box"><h3>&#127922; A wish picked for you</h3>${needCard(picked, true)}
-       <p class="muted" style="margin-bottom:0"><button class="linkbtn" id="clear-pick">Show all wishes</button></p></div>`
+    ? `<div class="featured-box ${animate ? "closed" : ""}">
+         <div class="reveal ${animate ? "" : "open"}" id="reveal" title="Tap to skip">
+           <div class="r-avatar">${avatarSvg(picked.id)}</div>
+           ${giftBoxSvg()}
+           ${sparksHtml()}
+         </div>
+         <div class="landed-wrap">
+           <p class="landed">It landed on&hellip;</p>
+           ${needCard(picked, true, { noIcon: true })}
+           <p class="again"><button class="linkbtn" id="another-wish">Show me another wish</button>
+           <button class="linkbtn" id="clear-pick">Show all wishes</button></p>
+         </div>
+       </div>`
     : "";
   $("#wishes-list").innerHTML = rest.length
     ? rest.map((n) => needCard(n, true)).join("")
@@ -795,14 +1049,23 @@ async function refreshAll() {
   }
 }
 
-function show(tab) {
+function show(tab, push) {
   current = tab;
+  const home = tab === "home";
+  $("#home").hidden = !home;
+  document.querySelector(".how").hidden = !home;
+  $("#tabs").hidden = home;
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
-  document.querySelectorAll("main section").forEach((s) => { s.hidden = s.id !== "tab-" + tab; });
+  document.querySelectorAll("main section").forEach((sec) => { sec.hidden = sec.id !== "tab-" + tab; });
+  if (push) { try { history.pushState({ tab }, "", "#" + tab); } catch (e) { /* preview sandboxes block this */ } }
+  window.scrollTo(0, 0);
 }
 
+window.addEventListener("popstate", (ev) => show((ev.state && ev.state.tab) || "home", false));
+
 document.querySelector("#tabs").addEventListener("click", (ev) => {
-  if (ev.target.dataset.tab) show(ev.target.dataset.tab);
+  const b = ev.target.closest("[data-tab]");
+  if (b) show(b.dataset.tab, true);
 });
 document.querySelectorAll("[data-go]").forEach((b) => {
   b.addEventListener("click", () => {
@@ -836,16 +1099,36 @@ $("#area-filter").addEventListener("change", (ev) => {
   renderNeeds();
 });
 
-$("#pick-child").addEventListener("click", () => {
+let revealTimer = null;
+
+function openReveal() {
+  clearTimeout(revealTimer);
+  const box = $("#reveal");
+  if (!box) return;
+  box.classList.remove("shake");
+  box.classList.add("open");
+  const featured = box.closest(".featured-box");
+  if (featured) featured.classList.remove("closed");
+  $("#pick-child").disabled = false;
+}
+
+function secretSanta() {
   const wishes = state.needs.filter((n) => n.category === "WISH");
   if (!wishes.length) {
     toast("No wishes are waiting right now.");
     return;
   }
-  featuredWish = wishes[Math.floor(Math.random() * wishes.length)].id;
-  renderWishes();
-  $("#wish-featured").scrollIntoView({ behavior: "smooth", block: "center" });
-});
+  featuredWish = pickWish(wishes, featuredWish).id;
+  const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  renderWishes(!calm);
+  $("#wish-featured").scrollIntoView({ behavior: "smooth", block: "start" });
+  if (calm) return;
+  $("#pick-child").disabled = true;
+  $("#reveal").classList.add("shake");
+  revealTimer = setTimeout(openReveal, 1200);
+}
+
+$("#pick-child").addEventListener("click", secretSanta);
 
 document.addEventListener("click", (ev) => {
   if (ev.target.id === "clear-claim") {
@@ -853,9 +1136,13 @@ document.addEventListener("click", (ev) => {
     renderOffers();
   }
   if (ev.target.id === "clear-pick") {
+    clearTimeout(revealTimer);
+    $("#pick-child").disabled = false;
     featuredWish = null;
     renderWishes();
   }
+  if (ev.target.id === "another-wish") secretSanta();
+  if (ev.target.closest && ev.target.closest("#reveal") && $("#reveal").classList.contains("shake")) openReveal();
   if (ev.target.dataset && ev.target.dataset.share) {
     window.open(shareLink(ev.target.dataset.share), "_blank", "noopener");
   }
@@ -960,8 +1247,194 @@ document.addEventListener("submit", async (ev) => {
   }
 });
 
+/* ---------- tree home ---------- */
+const BULBS = [
+  { id: "needs",  label: "Needs",            icon: "\u{1F9E3}", color: "#E5484D", y: 110, R: 60,  a: -40, dur: 4.2, del: 0,  sub: "Things NGOs are asking for" },
+  { id: "bakery", label: "Bakery",           icon: "\u{1F950}", color: "#F2A65A", y: 205, R: 85,  a: 40,  dur: 3.8, del: .6, sub: "Fresh bread and sweets to collect" },
+  { id: "offers", label: "Offers",           icon: "\u{1F91D}", color: "#FFE08A", y: 300, R: 115, a: -35, dur: 4.6, del: .3, sub: "Free things from neighbours" },
+  { id: "wishes", label: "Santa's Wishlist", icon: "\u{1F381}", color: "#5AA9E6", y: 395, R: 140, a: 45,  dur: 4.0, del: .9, sub: "Gift a child's wish" },
+];
+const ROWS = BULBS.concat([{ id: "wheel", label: "Surprise me", icon: "\u{1F3A1}", sub: "Can't choose? Spin the wheel" }]);
+
+(function buildTree() {
+  const NS = "http://www.w3.org/2000/svg";
+  const CX = 230;
+  const svg = $("#tree-svg");
+  const el = (name, attrs, parent) => {
+    const e = document.createElementNS(NS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    parent.appendChild(e);
+    return e;
+  };
+  el("ellipse", { cx: 230, cy: 548, rx: 190, ry: 16, fill: "rgba(255,255,255,.88)" }, svg);
+  el("rect", { x: 204, y: 488, width: 52, height: 58, rx: 6, fill: "#7A4A2B" }, svg);
+  const tiersG = el("g", {}, svg), garG = el("g", {}, svg), litG = el("g", {}, svg);
+  const tiers = [
+    { a: 70,  b: 190, h: 85,  c: "#2A8559", lights: 4,  balls: 1, glit: 4 },
+    { a: 130, b: 285, h: 125, c: "#1F6B4A", lights: 6,  balls: 2, glit: 6 },
+    { a: 200, b: 390, h: 165, c: "#17573C", lights: 8,  balls: 3, glit: 8 },
+    { a: 270, b: 500, h: 205, c: "#134A34", lights: 10, balls: 4, glit: 10 },
+  ];
+  const tierPath = (t) => {
+    const n = Math.max(3, Math.round(t.h / 28)), w = 2 * t.h / n;
+    let d = "M" + CX + " " + t.a + " L" + (CX - t.h) + " " + t.b;
+    for (let i = 0; i < n; i++) {
+      const x0 = CX - t.h + i * w;
+      d += " Q" + (x0 + w / 2) + " " + (t.b + 16) + " " + (x0 + w) + " " + t.b;
+    }
+    return d + " Z";
+  };
+  for (let i = tiers.length - 1; i >= 0; i--) {
+    const t = tiers[i];
+    el("path", { d: tierPath(t), fill: t.c, stroke: t.c, "stroke-width": 14, "stroke-linejoin": "round" }, tiersG);
+  }
+  tiers.forEach((t) => el("path", {
+    d: "M" + (CX - t.h * 0.78) + " " + (t.b - 26) + " Q" + CX + " " + (t.b + 12) + " " + (CX + t.h * 0.78) + " " + (t.b - 26),
+    stroke: "#FFF3D0", "stroke-width": 3, fill: "none", "stroke-dasharray": "1 9", "stroke-linecap": "round",
+  }, garG));
+  let seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const spot = (t, lo, hi) => {
+    const y = t.a + (t.b - t.a) * (lo + (hi - lo) * rnd());
+    const half = t.h * (y - t.a) / (t.b - t.a) * 0.8;
+    return [CX + (rnd() * 2 - 1) * half, y];
+  };
+  const ballColors = ["#E5484D", "#F5C542", "#FFF3D0", "#E87A90"];
+  let n = 0;
+  tiers.forEach((t) => {
+    for (let j = 0; j < t.balls; j++) {
+      const q = spot(t, .45, .8);
+      el("circle", { cx: q[0], cy: q[1], r: 6, fill: ballColors[(n++) % 4] }, litG);
+      el("circle", { cx: q[0] - 2, cy: q[1] - 2, r: 1.8, fill: "rgba(255,255,255,.85)" }, litG);
+    }
+    for (let k = 0; k < t.lights; k++) {
+      const q = spot(t, .3, .9);
+      const l = el("circle", { cx: q[0], cy: q[1], r: 3.4, "class": "lt", fill: k % 3 === 0 ? "#FFE08A" : k % 3 === 1 ? "#FFB4A8" : "#FFF3D0" }, litG);
+      l.style.animationDelay = (rnd() * 2).toFixed(2) + "s";
+    }
+    for (let g = 0; g < t.glit; g++) {
+      const q = spot(t, .2, .92);
+      const sc = 0.7 + rnd() * 0.9;
+      const gl = el("path", { d: "M0,-5 L1.3,-1.3 L5,0 L1.3,1.3 L0,5 L-1.3,1.3 L-5,0 L-1.3,-1.3Z", "class": "lt",
+        fill: g % 2 ? "#FFFFFF" : "#FFE08A", transform: `translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) scale(${sc.toFixed(2)})` }, litG);
+      gl.style.animationDelay = (rnd() * 2.4).toFixed(2) + "s";
+    }
+  });
+
+  const stage = $("#stage");
+  BULBS.forEach((b) => {
+    const btn = document.createElement("button");
+    btn.className = "ornament";
+    btn.dataset.go = b.id;
+    btn.setAttribute("aria-label", `${b.label}: ${b.sub}`);
+    btn.style.setProperty("--dur", b.dur + "s");
+    btn.style.setProperty("--del", "-" + b.del + "s");
+    btn.style.setProperty("--del2", "-" + (b.del * 2) + "s");
+    btn.innerHTML = `<span class="string"></span><span class="bulb" style="--c:${b.color}">${b.icon}</span><span class="lab">${b.label}</span>`;
+    stage.appendChild(btn);
+    b.node = btn;
+  });
+
+  const rows = $("#h-rows");
+  ROWS.forEach((r) => {
+    const btn = document.createElement("button");
+    btn.className = "hrow";
+    btn.dataset.go = r.id;
+    btn.innerHTML = `<span class="ic">${r.icon}</span><span><b>${r.label}</b><small>${r.sub}</small>` +
+      (r.id === "wheel" ? "" : `<small class="cnt" id="cnt-${r.id}">&hellip;</small>`) +
+      (r.id === "needs" ? '<div class="h-bar"><i id="bar-needs"></i></div>' : "") +
+      `</span><span class="go" aria-hidden="true">&rsaquo;</span>`;
+    rows.appendChild(btn);
+  });
+
+  /* rotation */
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let rot = 0, vel = 0, dragging = false, hovering = false, idleUntil = 0, last = performance.now();
+  let down = null, lastX = 0, suppressClick = false;
+
+  function place() {
+    BULBS.forEach((b) => {
+      const th = (b.a + rot) * Math.PI / 180;
+      const x = CX + b.R * Math.sin(th);
+      const z = (Math.cos(th) + 1) / 2;
+      const st = b.node.style;
+      st.left = (x / 460 * 100) + "%";
+      st.top = (b.y / 580 * 100) + "%";
+      st.scale = (0.9 + 0.18 * z).toFixed(3);
+      st.opacity = (0.82 + 0.18 * z).toFixed(3);
+      st.zIndex = 10 + Math.round(z * 10);
+    });
+  }
+
+  function frame(t) {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    if (!$("#home").hidden && !document.hidden) {
+      if (!dragging) {
+        rot += vel;
+        vel *= 0.93;
+        if (Math.abs(vel) < 0.02) vel = 0;
+        if (!reduced && vel === 0 && t > idleUntil && !hovering) rot += 4 * dt;
+      }
+      place();
+    }
+    requestAnimationFrame(frame);
+  }
+  place();
+  requestAnimationFrame(frame);
+
+  stage.addEventListener("pointerdown", (ev) => { down = { x: ev.clientX, moved: false }; lastX = ev.clientX; vel = 0; });
+  window.addEventListener("pointermove", (ev) => {
+    if (!down) return;
+    if (!down.moved && Math.abs(ev.clientX - down.x) > 6) { down.moved = true; dragging = true; }
+    if (down.moved) {
+      const dx = ev.clientX - lastX;
+      rot += dx * 0.45;
+      vel = dx * 0.45;
+    }
+    lastX = ev.clientX;
+  });
+  const end = () => {
+    if (!down) return;
+    if (down.moved) { suppressClick = true; setTimeout(() => { suppressClick = false; }, 60); }
+    down = null;
+    dragging = false;
+    idleUntil = performance.now() + 3000;
+  };
+  window.addEventListener("pointerup", end);
+  window.addEventListener("pointercancel", end);
+  stage.addEventListener("click", (ev) => { if (suppressClick) { ev.preventDefault(); ev.stopPropagation(); } }, true);
+  stage.addEventListener("mouseenter", () => { hovering = true; });
+  stage.addEventListener("mouseleave", () => { hovering = false; });
+  $("#turn-left").addEventListener("click", () => { vel += 3.6; idleUntil = performance.now() + 3000; });
+  $("#turn-right").addEventListener("click", () => { vel -= 3.6; idleUntil = performance.now() + 3000; });
+})();
+
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest && ev.target.closest("[data-go]");
+  if (t && (t.classList.contains("ornament") || t.classList.contains("hrow"))) show(t.dataset.go, true);
+  if (ev.target.closest && ev.target.closest("#topper")) show("wheel", true);
+});
+
+(function textSize() {
+  const sizes = [100, 115, 130];
+  const labels = ["A+", "A++", "A"];
+  let i = 0;
+  try { i = Math.min(2, Math.max(0, Number(localStorage.getItem("ww-size")) || 0)); } catch (e) { i = 0; }
+  const btn = $("#textsize");
+  const apply = () => {
+    document.documentElement.style.fontSize = sizes[i] + "%";
+    btn.textContent = labels[i];
+    btn.setAttribute("aria-label", i === 2 ? "Make the text smaller again" : "Make the text bigger");
+    try { localStorage.setItem("ww-size", String(i)); } catch (e) { /* ignore */ }
+  };
+  btn.addEventListener("click", () => { i = (i + 1) % 3; apply(); });
+  apply();
+})();
+
 document.querySelectorAll("[data-action=new-offer] [name=expiryDate]").forEach((i) => { i.min = new Date().toISOString().slice(0, 10); });
-show("needs");
+try { history.replaceState({ tab: "home" }, "", "#home"); } catch (e) { /* preview sandboxes block this */ }
+show("home", false);
 $("#needs-list").innerHTML = loadingState();
 $("#wishes-list").innerHTML = loadingState();
 $("#listings").innerHTML = loadingState();
