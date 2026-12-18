@@ -17,6 +17,7 @@ Globals:
         LISTINGS_TABLE: !Ref ListingsTable
         OFFERS_TABLE: !Ref OffersTable
         ALERTS_TOPIC: !Ref AlertsTopic
+        STORIES_TABLE: !Ref StoriesTable
 
   Api:
     MethodSettings:
@@ -74,6 +75,17 @@ Resources:
         - AttributeName: id
           KeyType: HASH
 
+  StoriesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+
   AlertsTopic:
     Type: AWS::SNS::Topic
     Properties:
@@ -96,6 +108,8 @@ Resources:
             TableName: !Ref ListingsTable
         - DynamoDBCrudPolicy:
             TableName: !Ref OffersTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref StoriesTable
         - Statement:
             - Effect: Allow
               Action:
