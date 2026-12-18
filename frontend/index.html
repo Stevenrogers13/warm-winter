@@ -31,7 +31,19 @@ h1, h2, h3 { font-family:Fraunces, Georgia, serif; line-height:1.15; }
     radial-gradient(2px 2px at 45% 90%,#fff,transparent);
   background-size:420px 420px; animation:snow 18s linear infinite; }
 @keyframes snow { to { background-position:0 420px; } }
-.hero-inner { position:relative; max-width:960px; margin:0 auto; text-align:center; }
+.hero::after { content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 8% 12%,#fff,transparent),
+    radial-gradient(3px 3px at 22% 55%,#fff,transparent),
+    radial-gradient(2px 2px at 38% 28%,#fff,transparent),
+    radial-gradient(4px 4px at 52% 78%,#fff,transparent),
+    radial-gradient(2px 2px at 66% 40%,#fff,transparent),
+    radial-gradient(3px 3px at 80% 66%,#fff,transparent),
+    radial-gradient(2px 2px at 93% 18%,#fff,transparent),
+    radial-gradient(3px 3px at 15% 88%,#fff,transparent);
+  background-size:330px 330px; animation:snow2 24s linear infinite; }
+@keyframes snow2 { from { background-position:0 0; } to { background-position:-90px 330px; } }
+.hero-inner { position:relative; z-index:1; max-width:1500px; margin:0 auto; text-align:center; }
 .eyebrow { display:inline-block; background:rgba(255,255,255,.16); padding:6px 14px; border-radius:999px; font-size:.85rem; margin:0 0 16px; }
 .hero h1 { font-size:clamp(2rem,5vw,3.4rem); margin:0 0 14px; }
 .hero p.lead { max-width:640px; margin:0 auto 24px; font-size:1.1rem; opacity:.95; }
@@ -121,18 +133,22 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .featured-box { margin-bottom:18px; padding:16px; background:#fff6d6; border:2px dashed var(--gold); border-radius:18px; }
 .featured-box h3 { margin:0 0 10px; }
 /* ---------- tree home ---------- */
-.hero { padding:12px 16px 70px; }
-.hero h1 { margin:0; font-size:clamp(1.35rem,2.6vw,2.05rem); line-height:1.15; }
+.hero { padding:16px 16px 70px; }
+@media (min-width:1100px) { .hero { padding-left:40px; padding-right:40px; } }
+.hero h1 { margin:0; font-size:clamp(1.2rem,2.1vw,1.75rem); line-height:1.15; }
 .hero .eyebrow { font-size:.78rem; padding:4px 12px; margin:0 0 6px; }
-.hero-top { display:flex; align-items:center; justify-content:space-between; gap:12px 24px; flex-wrap:wrap; max-width:1080px; margin:0 auto 6px; padding-right:60px; text-align:left; }
-@media (max-width:700px) { .hero-top { justify-content:center; text-align:center; padding-right:0; } .hero-title { padding:0 52px; } }
-.tap-banner { display:inline-flex; align-items:center; gap:8px; margin:0; padding:8px 18px; border-radius:999px; background:#fff3d0; color:#7a1d14; font-weight:700; font-size:clamp(1rem,2.2vw,1.15rem); animation:bannerglow 2.4s ease-in-out infinite; }
+.hero-top { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px; max-width:1500px; margin:0 auto 6px; padding:0 60px 0 0; }
+.hero-top .eyebrow { justify-self:start; margin:0; }
+.hero-top h1 { text-align:center; }
+@media (max-width:900px) { .hero-top { grid-template-columns:1fr; justify-items:center; padding:0; gap:6px; } .hero-top .eyebrow { justify-self:center; } .hero-gap { display:none; } .hero-top h1 { padding:0 52px; } }
+.tap-banner { display:flex; width:max-content; max-width:100%; align-items:center; gap:8px; margin:0 auto 4px; padding:6px 14px; border-radius:999px; background:#fff3d0; color:#7a1d14; font-weight:700; font-size:clamp(.92rem,1.6vw,1.05rem); white-space:nowrap; animation:bannerglow 2.4s ease-in-out infinite; }
 .tap-banner .hand { display:inline-block; animation:hand 1.2s ease-in-out infinite; }
 @keyframes hand { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
 @keyframes bannerglow { 0%,100% { box-shadow:0 0 0 3px var(--gold),0 0 14px rgba(245,197,66,.5); } 50% { box-shadow:0 0 0 3px var(--gold),0 0 36px rgba(245,197,66,.95); } }
-.home-grid { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:26px; align-items:start; text-align:left; max-width:1080px; margin:0 auto; }
-.stage-wrap { justify-self:center; width:min(100%,480px,calc((100vh - 165px) * .793)); min-width:260px; }
-@supports (height:100svh) { .stage-wrap { width:min(100%,480px,calc((100svh - 165px) * .793)); } }
+.home-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; text-align:left; max-width:1500px; margin:0 auto; }
+.stage-wrap { justify-self:center; width:min(100%,540px,calc((100vh - 250px) * .793)); min-width:260px; }
+.home-info { justify-self:end; width:100%; max-width:660px; }
+@supports (height:100svh) { .stage-wrap { width:min(100%,480px,calc((100svh - 250px) * .793)); } }
 .stage { position:relative; width:100%; aspect-ratio:460/580; container-type:inline-size; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
 .stage > svg { width:100%; height:100%; display:block; overflow:visible; }
 .ornament { position:absolute; translate:-50% 0; transform-origin:50% 0; display:flex; flex-direction:column; align-items:center; background:none; border:0; padding:0; cursor:pointer; color:#fff; font:inherit; animation:sway var(--dur,4s) ease-in-out var(--del,0s) infinite alternate; -webkit-tap-highlight-color:transparent; }
@@ -153,7 +169,7 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 .topper .lab { position:absolute; left:calc(100% + .5cqw); top:50%; translate:0 -50%; margin:0; }
 @keyframes tw { 0%,100% { opacity:.85; transform:scale(.93); } 50% { opacity:1; transform:scale(1.1); } }
 .lt { animation:tw 2.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center; }
-.turn { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:6px; font-size:.95rem; }
+.turn { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:2px; font-size:.95rem; }
 .turn button { width:48px; height:48px; border-radius:50%; border:2px solid rgba(255,255,255,.75); background:rgba(255,255,255,.14); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; }
 .turn button:hover, .turn button:focus-visible { background:rgba(255,255,255,.3); outline:none; }
 .h-card { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3); border-radius:20px; backdrop-filter:blur(4px); }
@@ -182,7 +198,7 @@ button.primary:disabled { opacity:.6; cursor:wait; }
 nav button { font-size:1rem; padding:12px 18px; }
 @media (max-width:880px) { .home-grid { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) {
-  .ornament, .bulb, .topper svg, .tap-banner, .tap-banner .hand, .lt { animation:none !important; }
+  .ornament, .bulb, .topper svg, .tap-banner, .tap-banner .hand, .lt, .hero::before, .hero::after { animation:none !important; }
   .h-bar i, .h-ring .prog { transition:none; }
 }
 
@@ -275,14 +291,13 @@ footer { text-align:center; padding:30px 16px 40px; color:var(--muted); font-siz
   <button class="textsize" aria-label="Make the text bigger" title="Text size">A+</button>
   <div class="hero-inner">
     <div class="hero-top">
-      <div class="hero-title">
-        <span class="eyebrow">&#10052; Community winter drive</span>
-        <h1>Keep every neighbour warm this winter</h1>
-      </div>
-      <p class="tap-banner"><span class="hand" aria-hidden="true">&#128070;</span> Tap a glowing bulb to start</p>
+      <span class="eyebrow">&#10052; Community winter drive</span>
+      <h1>Keep every neighbour warm this winter</h1>
+      <span class="hero-gap" aria-hidden="true"></span>
     </div>
     <div class="home-grid">
       <div class="stage-wrap">
+        <p class="tap-banner"><span class="hand" aria-hidden="true">&#128070;</span> Tap a glowing bulb to start</p>
         <div class="stage" id="stage">
           <svg id="tree-svg" viewBox="0 0 460 580" role="img" aria-label="A Christmas tree with four hanging bulbs and a star on top"></svg>
           <button class="topper" id="topper" aria-label="Surprise me: spin the wheel">
