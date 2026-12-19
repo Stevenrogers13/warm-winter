@@ -5,7 +5,7 @@ A community winter drive where NGOs post what they need, donors and bakeries ste
 Built for **AWS Winter Hacks 2026** (WeMakeDevs x AWS Builder Center). Team: SECRET_SANTA.
 
 - **Live site:** https://main.d3f7l6f4g2tn3u.amplifyapp.com
-- **Demo video:** [ADD YOUTUBE LINK HERE]
+- **Demo video:** [Watch the demo video](https://youtu.be/S3M3caNs4K4)
 - **API base URL:** https://oduan0qb32.execute-api.ap-southeast-2.amazonaws.com/Prod
 
 > The data on the live site is fictional demo data. Names, NGOs and contact details are made up.

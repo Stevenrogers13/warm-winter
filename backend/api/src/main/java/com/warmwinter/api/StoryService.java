@@ -85,7 +85,9 @@ public class StoryService {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Need not found");
         }
         Map<String, AttributeValue> need = found.item();
-        if (!"FULFILLED".equals(text(need, "status"))) {
+        AttributeValue left = need.get("qtyRemaining");
+        boolean fulfilled = left != null && left.n() != null && Integer.parseInt(left.n()) == 0;
+        if (!fulfilled || "WISH".equals(text(need, "category"))) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Only fulfilled needs can have a story");
         }
         Map<String, AttributeValue> row = new HashMap<>();
